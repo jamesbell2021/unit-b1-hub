@@ -43,6 +43,8 @@ Live at https://jamesbell2021.github.io/unit-b1-hub/b2/ and linked from the hub'
 8. **Evidence**: 23-item checklist mapped to the criteria.
 9. **Glossary**: 38 terms.
 
+The assignment brief itself is in the folder as `B2_Creative_Industry_Response_Brief_Games.pptx`, with download buttons on section 01 (The brief) and section 07 (The criteria). To update it, replace that file with the same name.
+
 Everything students enter is saved in their browser's localStorage only (`b2-playlog-v1`, `b2-gap-v1`, `b2-evidence-v1`).
 
 **To change:** the `CONFIG` object at the top of the script holds the dates, the targets (10 games, 3 genres) and the course rules. `PHASES` is the timeline, `STAGES` the making-it stages and book links, `ACS` the criteria, `EVL` the checklist.
