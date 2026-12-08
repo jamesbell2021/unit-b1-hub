@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>Indie Game — Unit B2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F2E8; --ink:#1B1533;
+  --orange:#FF5A1F; --teal:#00A6A6; --yellow:#FFC93C; --pink:#F0468C;
+  --soft:#4A4166; --dim:#7C7395;
+  --shadow:5px 5px 0 var(--ink); --shadow-sm:3px 3px 0 var(--ink);
+  --border:3px solid var(--ink); --border-sm:2px solid var(--ink);
+  --disp:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;
+  background-image:radial-gradient(var(--ink) .5px,transparent .5px);background-size:22px 22px}
+h1,h2,h3,h4{font-family:var(--disp);font-weight:800;letter-spacing:-.02em;line-height:1}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer}
+a{color:var(--ink)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+
+.titlescreen{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 20px;position:relative}
+.kicker{font-family:var(--mono);font-size:13px;letter-spacing:.22em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:7px 14px;margin-bottom:22px;display:inline-block}
+.titlescreen h1{font-size:clamp(50px,13vw,132px);margin:0;text-transform:uppercase}
+.titlescreen h1 em{font-style:normal;display:block;color:var(--orange);-webkit-text-stroke:2px var(--ink)}
+.titlescreen .sub{max-width:48ch;margin:24px 0 32px;font-size:18px}
+.blob{position:absolute;border:var(--border);z-index:-1}
+.b1{width:120px;height:120px;background:var(--teal);border-radius:50%;top:12%;left:8%}
+.b2{width:80px;height:80px;background:var(--pink);top:22%;right:11%;transform:rotate(14deg)}
+.b3{width:150px;height:44px;background:var(--orange);bottom:16%;left:14%;transform:rotate(-7deg)}
+.b4{width:60px;height:60px;background:var(--yellow);border-radius:50%;bottom:24%;right:16%}
+@media (max-width:640px){.blob{display:none}}
+
+.btn{background:var(--yellow);border:var(--border);box-shadow:var(--shadow);padding:15px 30px;font-family:var(--disp);font-weight:800;font-size:19px;text-transform:uppercase;transition:transform .1s,box-shadow .1s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn-sm{padding:10px 18px;font-size:14px;box-shadow:var(--shadow-sm)}
+.btn-t{background:var(--teal);color:#fff}
+.btn-o{background:var(--orange);color:#fff}
+.btn-g{background:#fff}
+
+.nav{position:sticky;top:0;z-index:30;background:var(--ink);border-bottom:var(--border)}
+.nav-in{max-width:1060px;margin:0 auto;padding:9px 20px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.nav-btn{background:transparent;border:2px solid transparent;color:#C9C2E0;font-family:var(--mono);font-size:12px;padding:7px 10px;text-transform:uppercase}
+.nav-btn:hover{color:var(--paper);border-color:var(--soft)}
+.nav-btn[aria-current="true"]{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+.nav-btn .n{color:var(--teal)}
+.progress{margin-left:auto;display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:#9A92B8}
+.progress-bar{width:62px;height:8px;background:#3A3255;border:2px solid #5A5178}
+.progress-bar i{display:block;height:100%;background:var(--teal);width:0;transition:width .4s}
+
+.page{padding:44px 0 80px}
+.page[hidden]{display:none}
+.tag{display:inline-block;font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:5px 11px;margin-bottom:14px}
+.page h2{font-size:clamp(28px,5.5vw,48px);margin:0 0 14px;text-transform:uppercase}
+.page h2 em{font-style:normal;color:var(--orange)}
+.page h3{font-size:22px;margin:34px 0 12px}
+.lede{font-size:17.5px;max-width:64ch;margin:0 0 26px}
+
+.card{background:#fff;border:var(--border);box-shadow:var(--shadow);padding:20px 22px;margin-bottom:16px}
+.card h4{font-size:18px;margin:0 0 8px}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.card .big{font-family:var(--disp);font-weight:800;font-size:48px;line-height:.95;display:block;margin-bottom:2px}
+.tint-o{background:var(--orange);color:#fff}
+.tint-t{background:var(--teal);color:#fff}
+.tint-y{background:var(--yellow)}
+.tint-p{background:var(--pink);color:#fff}
+.tint-o a,.tint-t a,.tint-p a{color:#fff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+
+.steps{counter-reset:s;margin:0;padding:0;list-style:none}
+.steps li{counter-increment:s;position:relative;padding:0 0 0 54px;margin-bottom:20px;min-height:40px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:40px;height:40px;background:var(--teal);color:#fff;border:var(--border-sm);display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:800;font-size:18px}
+.steps li b{font-family:var(--disp);font-weight:700;display:block;font-size:17.5px;margin-bottom:3px}
+.steps.orange li::before{background:var(--orange)}
+
+/* route decider */
+.q{background:#fff;border:var(--border);box-shadow:var(--shadow);padding:22px 24px;margin-bottom:16px}
+.q h4{margin:0 0 14px;font-size:19px}
+.opt{display:block;width:100%;text-align:left;background:var(--paper);border:var(--border-sm);padding:14px 16px;margin-bottom:9px;font-size:15.5px}
+.opt:hover{border-color:var(--orange)}
+.opt[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.verdict{border:var(--border);box-shadow:var(--shadow);padding:22px 24px;margin-top:4px}
+.verdict[hidden]{display:none}
+.verdict h4{margin:0 0 8px;font-size:22px}
+.verdict .route{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;background:rgba(0,0,0,.18);display:inline-block;margin-bottom:10px}
+
+/* tariff */
+.tariff{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+@media (max-width:860px){.tariff{grid-template-columns:1fr}}
+.gradegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:8px}
+.gr{background:#fff;border:var(--border-sm);padding:11px 6px;text-align:center;font-family:var(--disp);font-weight:700;font-size:15px}
+.gr:hover{border-color:var(--orange)}
+.gr[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--ink)}
+.ptsbox{background:var(--ink);color:#fff;border:var(--border);box-shadow:5px 5px 0 var(--orange);padding:24px;text-align:center}
+.ptsbox .n{font-family:var(--disp);font-weight:800;font-size:72px;line-height:1;color:var(--yellow)}
+.ptsbox .l{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#C9C2E0;margin-top:6px}
+.ptsbox p{margin:14px 0 0;font-size:14.5px;color:#C9C2E0}
+
+/* compare table */
+table{width:100%;border-collapse:collapse;background:#fff;border:var(--border);box-shadow:var(--shadow);margin-bottom:16px;font-size:15px}
+th,td{padding:11px 13px;text-align:left;border-bottom:var(--border-sm);vertical-align:top}
+th{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:var(--paper);border-bottom:none}
+tr:last-child td{border-bottom:none}
+.tablewrap{overflow-x:auto}
+
+/* timeline */
+.tl{border-left:4px solid var(--ink);margin-left:14px;padding-left:22px}
+.tl .ev{position:relative;margin-bottom:20px}
+.tl .ev::before{content:"";position:absolute;left:-30px;top:4px;width:14px;height:14px;background:var(--teal);border:var(--border-sm)}
+.tl .ev.hot::before{background:var(--orange)}
+.tl .ev.now::before{background:var(--yellow)}
+.tl .d{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--orange);font-weight:600}
+.tl .t{font-family:var(--disp);font-weight:700;font-size:17px;margin:2px 0 3px}
+.tl .x{font-size:14.5px;color:var(--soft)}
+
+.gl{background:none;border:none;padding:0;color:inherit;font:inherit;border-bottom:2px dotted var(--orange);cursor:help}
+.gl:hover{background:var(--yellow)}
+.pop{position:absolute;z-index:60;max-width:330px;background:var(--ink);color:#EDE9F7;border:var(--border);box-shadow:5px 5px 0 var(--orange);padding:14px 16px;font-size:14px;line-height:1.55}
+.pop[hidden]{display:none}
+.pop b{display:block;font-family:var(--disp);font-weight:700;color:#fff;margin-bottom:4px;font-size:16px}
+
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+.search{flex:1 1 240px;border:var(--border);background:#fff;padding:12px 14px;font:inherit;box-shadow:var(--shadow-sm)}
+.count{font-family:var(--mono);font-size:12px;color:var(--dim)}
+.entry{border-bottom:var(--border-sm);padding:14px 0}
+.entry b{font-family:var(--disp);font-weight:700;font-size:17px;display:block}
+.entry p{margin:4px 0 0;font-size:15px}
+
+.lk{background:#fff;border:var(--border);box-shadow:var(--shadow-sm);padding:16px 18px;text-decoration:none;color:inherit;display:block;margin-bottom:12px}
+.lk:hover{border-color:var(--orange)}
+.lk b{font-family:var(--disp);font-size:16.5px;font-weight:700;display:block;color:var(--orange)}
+.lk .u{font-family:var(--mono);font-size:11.5px;color:var(--dim);display:block;margin:3px 0 7px;word-break:break-all}
+.lk span.d{font-size:14.5px;color:var(--soft)}
+
+.ci{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:var(--border-sm)}
+.ci:last-child{border-bottom:none}
+.ci input{margin-top:5px;width:18px;height:18px;flex-shrink:0;accent-color:var(--orange)}
+.ci label{font-size:15.5px;cursor:pointer}
+.ci label b{font-weight:600;display:block;font-family:var(--disp);font-size:15.5px}
+.ci label span{color:var(--dim);font-size:13.5px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(140%);z-index:60;background:var(--ink);color:var(--paper);border:var(--border);box-shadow:5px 5px 0 var(--orange);padding:12px 20px;transition:transform .35s cubic-bezier(.2,.8,.3,1);text-align:center}
+.toast.up{transform:translateX(-50%) translateY(0)}
+.toast .l{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--yellow);text-transform:uppercase}
+.toast .m{font-family:var(--disp);font-weight:700;font-size:16px}
+.sound-btn{position:fixed;right:14px;bottom:14px;z-index:50;background:var(--ink);color:var(--paper);border:var(--border);box-shadow:4px 4px 0 var(--teal);padding:9px 15px;font-family:var(--mono);font-size:12px;text-transform:uppercase}
+
+.site-footer{border-top:var(--border);padding:24px 0 90px;font-size:13.5px;color:var(--soft)}
+.site-footer p{margin:0 0 8px;max-width:74ch}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.nav,.sound-btn,.toast,.pop,.titlescreen,.tools{display:none}.page[hidden]{display:block!important}.card,.q,table{box-shadow:none;break-inside:avoid}}
+
+/* ---- B2 additions ---- */
+.lb{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 5px;color:var(--ink)}
+.in{width:100%;border:var(--border-sm);background:#fff;color:var(--ink);padding:10px 12px;font:inherit;font-size:15px}
+textarea.in{min-height:78px;resize:vertical;line-height:1.5}
+.field{margin-bottom:14px}
+.hint{font-size:13px;color:var(--dim);margin-top:4px}
+.form2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.form3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 16px}
+@media (max-width:760px){.form2,.form3{grid-template-columns:1fr}}
+.fset{background:#fff;border:var(--border);box-shadow:var(--shadow);padding:20px 22px;margin-bottom:18px}
+.fset h4{margin:0 0 4px;font-size:19px}
+.fset .sub{margin:0 0 16px;color:var(--soft);font-size:14.5px}
+.rates{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.rate .lb{margin-bottom:6px}
+.rate .pips{display:flex;gap:5px}
+.rate .pips button{width:32px;height:32px;border:var(--border-sm);background:var(--paper);color:var(--ink);font-family:var(--disp);font-weight:700;padding:0}
+.rate .pips button[aria-pressed="true"]{background:var(--teal);color:#fff}
+.chips{margin:6px 0 0}
+.chip{display:inline-block;font-family:var(--mono);font-size:11px;padding:3px 8px;border:2px solid var(--ink);margin:0 6px 6px 0;letter-spacing:.04em;background:#fff;color:var(--ink)}
+.chip.ok{background:var(--teal);color:#fff}
+.chip.warn{background:var(--yellow);color:var(--ink)}
+.chip.bad{background:var(--pink);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 20px}
+.stat{background:#fff;border:var(--border);box-shadow:var(--shadow-sm);padding:14px 16px}
+.stat .n{font-family:var(--disp);font-weight:800;font-size:38px;line-height:1;display:block}
+.stat .l{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--soft)}
+.meter{height:10px;border:2px solid var(--ink);background:var(--paper);margin-top:8px}
+.meter i{display:block;height:100%;background:var(--orange);width:0;transition:width .4s}
+.log{background:#fff;border:var(--border);box-shadow:var(--shadow-sm);padding:14px 16px;margin-bottom:12px}
+.log-h{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.log-h b{font-family:var(--disp);font-size:19px;font-weight:800}
+.log-h .meta{font-family:var(--mono);font-size:11.5px;color:var(--dim);display:block;margin-top:2px}
+.log-acts{display:flex;gap:6px}
+.log p{margin:8px 0 0;font-size:14.5px}
+.mini{background:#fff;border:var(--border-sm);padding:6px 10px;font-family:var(--mono);font-size:11.5px;text-transform:uppercase;color:var(--ink)}
+.mini:hover{border-color:var(--orange)}
+.empty{border:3px dashed var(--soft);padding:24px;text-align:center;color:var(--soft);background:rgba(255,255,255,.6)}
+.lvls{display:flex;gap:6px;margin:10px 0 12px;flex-wrap:wrap}
+.lvls button{border:var(--border-sm);background:#fff;color:var(--ink);font-family:var(--disp);font-weight:700;padding:7px 14px}
+.lvls button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.lvltext{background:var(--paper);border:var(--border-sm);padding:14px 16px;font-size:15px}
+.acgrid{display:grid;gap:16px}
+.ac .n{font-family:var(--mono);font-size:12px;letter-spacing:.12em;background:var(--orange);color:#fff;padding:3px 9px;display:inline-block;margin-bottom:8px}
+.ac h4{font-size:22px}
+.ac .official{font-size:14px;color:var(--soft);border-left:4px solid var(--teal);padding-left:10px;margin:6px 0 12px}
+.ac ul{margin:6px 0 0;padding-left:20px;font-size:14.5px}
+.note{background:var(--yellow);color:var(--ink);border:var(--border);box-shadow:var(--shadow-sm);padding:14px 18px;margin:0 0 18px;font-size:15px}
+.note.pink{background:var(--pink);color:#fff}
+.note.pink a{color:#fff}
+.stage{background:#fff;border:var(--border);box-shadow:var(--shadow);margin-bottom:14px}
+.stage-h{width:100%;display:flex;align-items:center;gap:14px;background:none;border:none;padding:16px 20px;text-align:left;color:var(--ink)}
+.stage-h .ix{font-family:var(--disp);font-weight:800;font-size:28px;color:var(--orange);min-width:44px}
+.stage-h .tt{font-family:var(--disp);font-weight:800;font-size:19px;display:block}
+.stage-h .ac2{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.06em}
+.stage-h .cx{margin-left:auto;font-family:var(--disp);font-weight:800;font-size:24px}
+.stage-b{padding:0 20px 18px 78px;font-size:15px}
+.stage-b[hidden]{display:none}
+.stage-b h5{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;margin:14px 0 6px;color:var(--orange)}
+.stage-b ul{margin:0;padding-left:20px}
+@media (max-width:640px){.stage-b{padding:0 16px 16px 16px}}
+.out{background:var(--ink);color:#EDE9F7;border:var(--border);box-shadow:5px 5px 0 var(--teal);padding:18px 20px;font-family:var(--mono);font-size:13px;white-space:pre-wrap;max-height:420px;overflow:auto}
+.out[hidden]{display:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0 16px}
+.pill{font-family:var(--mono);font-size:11px;letter-spacing:.06em;padding:3px 8px;border:2px solid var(--ink);background:var(--paper)}
+.sortbtn{background:none;border:none;color:inherit;font:inherit;text-transform:inherit;letter-spacing:inherit;padding:0;cursor:pointer}
+.cmp td.num{font-family:var(--disp);font-weight:700;text-align:center}
+.cmp th{white-space:nowrap}
+.fileinput{display:none}
+.b2back{font-family:var(--mono)}
+</style>
+</head>
+<body>
+<button class="sound-btn" id="sound" aria-pressed="false">♪ Sound off</button>
+<div class="toast" id="toast"><div class="l">Unlocked</div><div class="m"></div></div>
+<div class="pop" id="pop" hidden role="dialog"></div>
+
+<div class="titlescreen" id="title">
+  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span>
+  <span class="kicker">Unit B2 · Creative Industry Response · Year 2</span>
+  <h1>Indie<em>game</em></h1>
+  <p class="sub">Five months to research a market, find a gap in it, and ship a game into it. It starts with the most enjoyable homework you will ever be set: play games, properly, like a designer.</p>
+  <button class="btn" id="start">▶ Press start</button>
+</div>
+
+<div id="shell" hidden>
+<nav class="nav"><div class="nav-in">
+  <a class="nav-btn" href="../" style="text-decoration:none">← Hub</a>
+  <button class="nav-btn" data-p="p1"><span class="n">01</span> The brief</button>
+  <button class="nav-btn" data-p="p2"><span class="n">02</span> The plan</button>
+  <button class="nav-btn" data-p="p3"><span class="n">03</span> Play like a designer</button>
+  <button class="nav-btn" data-p="p4"><span class="n">04</span> Play log</button>
+  <button class="nav-btn" data-p="p5"><span class="n">05</span> Find your gap</button>
+  <button class="nav-btn" data-p="p6"><span class="n">06</span> Making it</button>
+  <button class="nav-btn" data-p="p7"><span class="n">07</span> The criteria</button>
+  <button class="nav-btn" data-p="p8"><span class="n">08</span> Evidence</button>
+  <button class="nav-btn" data-p="p9"><span class="n">09</span> Glossary</button>
+  <div class="progress"><span id="progtxt">0/9</span><div class="progress-bar"><i></i></div></div>
+</div></nav>
+
+<!-- ============ 01 BRIEF ============ -->
+<section class="page" id="p1" hidden><div class="wrap">
+  <span class="tag">01 — The brief</span>
+  <h2>A studio wants <em>your</em> game</h2>
+  <p class="lede">The client is an indie studio. They want a new game released in May 2027, built on evidence about what players actually want rather than on what you happen to like. You make the game and the {{gdd|game design document}} that proves it was researched.</p>
+
+  <div class="grid3">
+    <div class="card tint-o"><span class="big" id="cIssue">1 Dec</span><h4>issued</h4><p>The brief went out on <b id="cIssueFull">1 December 2026</b>.</p></div>
+    <div class="card tint-t"><span class="big" id="cDue">18 May</span><h4>deadline</h4><p>Everything in by <b id="cDueFull">18 May 2027</b>.</p></div>
+    <div class="card tint-p"><span class="big" id="cResub">31 May</span><h4>resubmission</h4><p>Only if you met the first deadline: <b id="cResubFull">31 May 2027</b>.</p></div>
+  </div>
+
+  <h3>What you hand in</h3>
+  <div class="grid2">
+    <div class="card"><h4>1 · A complete, playable game</h4><p>2D or 3D, your choice. Designed for Google Play or Steam (from the brief). It has to be finished and playable by someone who has never seen it.</p></div>
+    <div class="card"><h4>2 · A game design document</h4><p>The plan for the game, kept up to date, <b>with evidence of market research</b>. It shows how the research shaped the game.</p></div>
+  </div>
+  <div class="card tint-y"><h4>And the evidence of how you got there</h4><p>A blog or digital portfolio running all the way through: initial intentions presentation, pitch, prototypes, testing and feedback, reflection, and a final presentation. Section 08 has the full list.</p></div>
+
+  <h3>Course rules for this project</h3>
+  <div class="grid2" id="rules"></div>
+
+  <h3>Who is it for?</h3>
+  <p class="lede">The brief leaves the audience to you: <b>"This is based on your market research."</b> That's why research is the first job. You don't pick an audience and then hope; you find one, then build for it.</p>
+
+  <h3>Inspiration from the brief</h3>
+  <ul class="steps">
+    <li><b>Look at existing indie games</b>What they do, what they cost, how they sold, and why.</li>
+    <li><b>Research and play games in each genre</b>Not just your favourite genre. At least one you'd never normally pick.</li>
+    <li><b>Analyse art styles and concepts</b>Why does this style suit this game, and could one person make it in five months?</li>
+    <li><b>Examine contemporary media and games development sources</b>Talks, postmortems, devlogs, books and library resources.</li>
+  </ul>
+
+  <div class="note">The making-of book <b>Hold the Line: The Making of Forged in Formation</b> follows one indie game through every stage of this brief, with real numbers, real mistakes and the Word templates we used. Read it alongside this guide. <a href="https://gamesdevni.site/book/" target="_blank" rel="noopener">Open the book ↗</a></div>
+</div></section>
+
+<!-- ============ 02 PLAN ============ -->
+<section class="page" id="p2" hidden><div class="wrap">
+  <span class="tag">02 — The plan</span>
+  <h2>Five months, <em>one</em> game</h2>
+  <p class="lede">Every game, from a weekend jam game to a Steam release, goes through the same stages in the same order. Skipping one doesn't save time; it moves the problem to a later stage where it costs more to fix. (Book: <i>The indie game pipeline, step by step</i>.)</p>
+  <div class="note">The months below are a <b>suggested</b> pace so you can see the shape of the project. Your tutor sets the actual checkpoints. The only fixed dates are the deadline and the resubmission date.</div>
+  <div class="tl" id="timeline"></div>
+
+  <h3>The trap everyone falls into</h3>
+  <div class="grid2">
+    <div class="card tint-p"><h4>{{scope|Scope}} creep</h4><p>Your idea grows every week; your time doesn't. Most student games that fail don't fail because they're bad, they fail because they're half of something huge. Plan small, finish, then add.</p></div>
+    <div class="card tint-t"><h4>Build the loop first</h4><p>Get the one thing the player does over and over working in grey boxes before you make a single piece of art. If the {{loop|core loop}} isn't fun, art won't save it.</p></div>
+  </div>
+</div></section>
+
+<!-- ============ 03 RESEARCH ============ -->
+<section class="page" id="p3" hidden><div class="wrap">
+  <span class="tag">03 — Play like a designer</span>
+  <h2>Playing is the research. <em>Notes</em> are the evidence.</h2>
+  <p class="lede">For the next couple of weeks your job is to play games. But there's a difference between playing and researching: a player asks "is this fun?". A designer asks "<b>why</b> is this fun, who is it fun for, and would they pay for it?". If you can't show the answer in writing, it didn't happen.</p>
+
+  <div class="grid3">
+    <div class="card tint-o"><span class="big" id="tGames">10</span><h4>games, at least</h4><p>Logged properly in the play log (section 04), not just played.</p></div>
+    <div class="card tint-t"><span class="big" id="tGenres">3</span><h4>genres, at least</h4><p>Including one you would never normally choose.</p></div>
+    <div class="card tint-y"><span class="big">2</span><h4>kinds of research</h4><p>{{primary|Primary}}: you playing. {{secondary|Secondary}}: store pages, sales data, reviews, talks and articles.</p></div>
+  </div>
+
+  <h3>One research session, step by step</h3>
+  <ol class="steps orange">
+    <li><b>Read the store page before you play</b>Title, {{capsule|capsule art}}, price, {{tags|tags}}, short description, screenshots, trailer. Write down what it promises. You'll check later whether it delivers.</li>
+    <li><b>Play the first five minutes carefully</b>How does it teach you? When did you first have fun? When were you confused? This is {{onboarding|onboarding}}, and most players decide in this window whether to keep going.</li>
+    <li><b>Find the core loop</b>What do you do again and again? Write it as verbs: <i>explore → fight → loot → upgrade → explore</i>. If you can't, keep playing until you can.</li>
+    <li><b>Play until you've seen the loop several times</b>Thirty to forty-five minutes is usually enough. Notice the moment you want to stop, and why.</li>
+    <li><b>Read the reviews</b>Sort by most helpful. Read five positive and five negative. What do players keep praising? What do they keep complaining about? <b>That repeated complaint might be your game.</b></li>
+    <li><b>Steal one thing, avoid one thing</b>One idea worth learning from, one mistake you won't make. Then fill in the play log while it's fresh.</li>
+  </ol>
+
+  <h3>The "what without why" rule</h3>
+  <div class="grid2">
+    <div class="card"><h4 style="color:var(--pink)">✗ Weak</h4><p>"The combat was really fun and the art was good. I liked it a lot."</p><p class="hint">Fun how? Good how? Nobody can act on this, including you.</p></div>
+    <div class="card"><h4 style="color:var(--teal)">✓ Strong</h4><p>"Combat feels heavy because every hit pauses the screen for a few frames and shakes the camera, so even a basic attack feels like it landed. I could copy that cheaply in my own game."</p><p class="hint">Says what, why, and what it means for your game.</p></div>
+  </div>
+  <p>The play log flags vague words like <i>fun, good, cool, nice, boring</i> and asks you what you actually mean.</p>
+
+  <h3>Where to find market data</h3>
+  <div id="sources"></div>
+  <div class="note"><b>Numbers go out of date.</b> Prices, review counts and player numbers change. Write down the date you checked, take a screenshot, and save the link. Steam doesn't publish sales figures; any sales number from reviews is an estimate, so say so. Chapter 2 of the book shows how to estimate and how to word it honestly.</div>
+
+  <h3>While you play, also look at</h3>
+  <div class="grid3">
+    <div class="card"><h4>Art style</h4><p>What style is it (pixel, low-poly, hand-drawn, realistic)? Why does it suit this game? How many people would it take to make, and could you make it alone, without AI?</p></div>
+    <div class="card"><h4>Engine and platform</h4><p>What was it made in, if you can find out? Which engine suits the game you're imagining, and the store you're aiming for? College machines run Unreal Engine 5.7.</p></div>
+    <div class="card"><h4>Business model</h4><p>{{premium|Premium}}, {{f2p|free-to-play}}, demo plus paid? What does it cost compared with similar games? Mobile and PC players expect different things.</p></div>
+  </div>
+  <div class="note pink">Book reading: <b>Chapter 2, Market research</b>: two proven games compared, estimating sales from reviews, the hard truth about indie sales, and what we decided because of it. Template: <a href="https://gamesdevni.site/book/templates/B_Competitor_research.docx" download>Appendix B, Competitor research (Word)</a>.</div>
+</div></section>
+
+<!-- ============ 04 PLAY LOG ============ -->
+<section class="page" id="p4" hidden><div class="wrap">
+  <span class="tag">04 — Play log</span>
+  <h2>Your <em>play log</em></h2>
+  <p class="lede">One entry per game. It saves in this browser only, so <b>export it regularly</b> and put the export in your blog or portfolio as evidence. Nothing is uploaded anywhere.</p>
+
+  <div class="stats" id="stats"></div>
+
+  <form class="fset" id="logform" autocomplete="off">
+    <h4 id="formtitle">Log a game</h4>
+    <p class="sub">Fill in what you can. The checks under the form tell you what's missing before your tutor does.</p>
+    <div class="form3">
+      <div class="field"><label class="lb" for="f_title">Game title *</label><input class="in" id="f_title" required></div>
+      <div class="field"><label class="lb" for="f_dev">Developer</label><input class="in" id="f_dev"></div>
+      <div class="field"><label class="lb" for="f_store">Where you played it</label><select class="in" id="f_store"><option>Steam</option><option>itch.io</option><option>Google Play</option><option>App Store</option><option>Console</option><option>Other</option></select></div>
+      <div class="field"><label class="lb" for="f_genre">Genre</label><input class="in" id="f_genre" list="genres" placeholder="e.g. Roguelite"><datalist id="genres"></datalist></div>
+      <div class="field"><label class="lb" for="f_dim">2D or 3D</label><select class="in" id="f_dim"><option>2D</option><option>3D</option><option>2.5D</option></select></div>
+      <div class="field"><label class="lb" for="f_mins">Minutes played</label><input class="in" id="f_mins" type="number" min="0" step="5"></div>
+      <div class="field"><label class="lb" for="f_price">Price</label><input class="in" id="f_price" placeholder="e.g. £7.99 or Free"></div>
+      <div class="field"><label class="lb" for="f_model">Business model</label><select class="in" id="f_model"><option>Premium (pay once)</option><option>Free-to-play</option><option>Free</option><option>Demo</option><option>Subscription</option></select></div>
+      <div class="field"><label class="lb" for="f_reviews">Reviews / rating</label><input class="in" id="f_reviews" placeholder="e.g. Very Positive, 2,431 reviews"></div>
+    </div>
+    <div class="form2">
+      <div class="field"><label class="lb" for="f_checked">Date checked</label><input class="in" id="f_checked" type="date"></div>
+      <div class="field"><label class="lb" for="f_link">Link or screenshot file name</label><input class="in" id="f_link" placeholder="store page URL or screenshot_01.png"></div>
+    </div>
+    <div class="field"><label class="lb" for="f_promise">What the store page promises</label><textarea class="in" id="f_promise" placeholder="Before you played: what does it say you'll get?"></textarea></div>
+    <div class="form2">
+      <div class="field"><label class="lb" for="f_hook">The hook, in one sentence</label><textarea class="in" id="f_hook" placeholder="Why would someone pick this over everything else?"></textarea></div>
+      <div class="field"><label class="lb" for="f_loop">Core loop (as verbs)</label><textarea class="in" id="f_loop" placeholder="e.g. explore → fight → loot → upgrade"></textarea></div>
+    </div>
+    <div class="field"><label class="lb" for="f_first">The first five minutes</label><textarea class="in" id="f_first" placeholder="How did it teach you? When did it first get good? Where were you confused?"></textarea></div>
+    <div class="form2">
+      <div class="field"><label class="lb" for="f_worked">What worked, and why</label><textarea class="in" id="f_worked"></textarea></div>
+      <div class="field"><label class="lb" for="f_annoyed">What annoyed you, and why</label><textarea class="in" id="f_annoyed"></textarea></div>
+      <div class="field"><label class="lb" for="f_art">Art style and sound</label><textarea class="in" id="f_art" placeholder="Style, why it suits the game, could one person make it?"></textarea></div>
+      <div class="field"><label class="lb" for="f_rev">What the reviews keep saying</label><textarea class="in" id="f_rev" placeholder="Repeated praise and repeated complaints"></textarea></div>
+      <div class="field"><label class="lb" for="f_steal">Steal: one thing to learn from</label><textarea class="in" id="f_steal"></textarea></div>
+      <div class="field"><label class="lb" for="f_avoid">Avoid: one thing you won't do</label><textarea class="in" id="f_avoid"></textarea></div>
+    </div>
+    <div class="field"><span class="lb">Your ratings (1 low, 5 high)</span><div class="rates" id="rates"></div></div>
+    <div class="chips" id="checks"></div>
+    <div class="row">
+      <button class="btn btn-sm btn-o" type="submit" id="savebtn">Save entry</button>
+      <button class="btn btn-sm btn-g" type="button" id="clearbtn">Clear form</button>
+    </div>
+  </form>
+
+  <h3>Your entries</h3>
+  <div class="row">
+    <button class="btn btn-sm btn-t" id="expmd" type="button">Export for portfolio (.md)</button>
+    <button class="btn btn-sm btn-g" id="expcsv" type="button">Export spreadsheet (.csv)</button>
+    <button class="btn btn-sm btn-g" id="expjson" type="button">Back up (.json)</button>
+    <button class="btn btn-sm btn-g" id="impjson" type="button">Restore backup</button>
+    <input type="file" id="impfile" class="fileinput" accept=".json,application/json">
+  </div>
+  <div id="loglist"></div>
+
+  <h3>Compare them</h3>
+  <p>Click a column heading to sort. Patterns jump out here: which games scored high on hook but low on clarity? Which cheap games got the best reviews?</p>
+  <div class="tablewrap"><table class="cmp" id="cmp"></table></div>
+</div></section>
+
+<!-- ============ 05 GAP ============ -->
+<section class="page" id="p5" hidden><div class="wrap">
+  <span class="tag">05 — Find your gap</span>
+  <h2>From research to <em>an idea</em></h2>
+  <p class="lede">A gap is something players want that they're not getting, or are getting badly. Your play log is full of clues. This worksheet pulls them together and turns them into the starting point for your <b>initial intentions presentation</b>. It saves in this browser.</p>
+
+  <div class="fset">
+    <h4>What your log already says</h4>
+    <p class="sub">Every "steal", "avoid" and review note from your play log, side by side.</p>
+    <div class="grid3" id="patterns"></div>
+  </div>
+
+  <div class="fset" id="gapform">
+    <h4>1 · Patterns</h4>
+    <p class="sub">Name the game that shows each one. A pattern needs more than one game behind it.</p>
+    <div class="field"><label class="lb" for="g_love">Three things players clearly love</label><textarea class="in" id="g_love"></textarea></div>
+    <div class="field"><label class="lb" for="g_hate">Three things players keep complaining about</label><textarea class="in" id="g_hate"></textarea></div>
+    <div class="field"><label class="lb" for="g_miss">What you looked for and couldn't find</label><textarea class="in" id="g_miss"></textarea></div>
+
+    <h4 style="margin-top:22px">2 · Audience</h4>
+    <p class="sub">Not "everyone" and not "gamers". A real group you could find.</p>
+    <div class="form2">
+      <div class="field"><label class="lb" for="g_who">Who they are</label><textarea class="in" id="g_who" placeholder="What do they already play? How old, roughly? Why do they play?"></textarea></div>
+      <div class="field"><label class="lb" for="g_where">Where and how they play</label><textarea class="in" id="g_where" placeholder="Steam or Google Play? Short sessions on a bus, or long evenings at a PC?"></textarea></div>
+      <div class="field"><label class="lb" for="g_pay">What they'd pay</label><textarea class="in" id="g_pay" placeholder="Based on the prices of the games in your log"></textarea></div>
+      <div class="field"><label class="lb" for="g_store">Target store, and why</label><textarea class="in" id="g_store" placeholder="Google Play or Steam, and the reason"></textarea></div>
+    </div>
+
+    <h4 style="margin-top:22px">3 · The gap</h4>
+    <div class="field"><label class="lb" for="g_gap">Players who enjoy … but are frustrated by … have few games that … My game will …</label><textarea class="in" id="g_gap"></textarea></div>
+    <div class="field"><label class="lb" for="g_comps">Two or three comparable games, and how yours is different</label><textarea class="in" id="g_comps"></textarea></div>
+    <div class="form2">
+      <div class="field"><label class="lb" for="g_pitch">Your game in one sentence (the elevator pitch)</label><textarea class="in" id="g_pitch"></textarea></div>
+      <div class="field"><label class="lb" for="g_pillars">Three design pillars: what it must always be</label><textarea class="in" id="g_pillars"></textarea></div>
+    </div>
+
+    <h4 style="margin-top:22px">4 · Scope check</h4>
+    <p class="sub">Be honest. Each "no" is a risk to write down, not a reason to quit.</p>
+    <div id="scope"></div>
+    <div class="row">
+      <button class="btn btn-sm btn-o" type="button" id="genout">Build my initial intentions outline</button>
+      <button class="btn btn-sm btn-g" type="button" id="copyout">Copy</button>
+      <button class="btn btn-sm btn-g" type="button" id="dlout">Download (.md)</button>
+    </div>
+    <pre class="out" id="out" hidden></pre>
+  </div>
+  <div class="note pink">Book reading: <b>Chapter 1, The spark</b> (where an idea comes from and the one-page pitch). Template: <a href="https://gamesdevni.site/book/templates/A_One_page_pitch.docx" download>Appendix A, One-page pitch (Word)</a>.</div>
+</div></section>
+
+<!-- ============ 06 MAKING IT ============ -->
+<section class="page" id="p6" hidden><div class="wrap">
+  <span class="tag">06 — Making it</span>
+  <h2>Every stage, and the <em>evidence</em> it leaves</h2>
+  <p class="lede">Research is only the start. These are the stages that follow, what each one produces for your portfolio, which criteria it feeds, and where to find the matching chapter and template in the book. Open each one when you get there.</p>
+  <div id="stages"></div>
+  <p><a class="btn btn-sm btn-t" href="https://gamesdevni.site/book/templates/Hold_the_Line_templates.zip" download>Download every template (.zip)</a> &nbsp; <a class="btn btn-sm btn-g" href="https://gamesdevni.site/book/templates/All_templates.docx" download>All templates in one Word file</a></p>
+</div></section>
+
+<!-- ============ 07 CRITERIA ============ -->
+<section class="page" id="p7" hidden><div class="wrap">
+  <span class="tag">07 — The criteria</span>
+  <h2>Five criteria, <em>equal</em> weight</h2>
+  <p class="lede">You're assessed on B2.1 to B2.5. They're not five separate tasks; you use all five skills all the way through. They're equally weighted, so a brilliant game with no evidence of research or planning will not get a high grade.</p>
+  <div class="note">The grey text is the criterion from your assessment record and the brief. The Pass, Merit and Distinction examples are <b>plain-English illustrations</b> of the same kind of evidence at three levels, to show you the difference. They aren't Pearson's wording; your assessor makes the final judgement.</div>
+  <div class="acgrid" id="acs"></div>
+</div></section>
+
+<!-- ============ 08 EVIDENCE ============ -->
+<section class="page" id="p8" hidden><div class="wrap">
+  <span class="tag">08 — Evidence</span>
+  <h2>Your <em>checklist</em></h2>
+  <p class="lede">Everything the brief says your evidence could include, in order, with the criteria it feeds. Tick things off as they go into your blog or portfolio. Ticks save in this browser.</p>
+  <div class="stats"><div class="stat"><span class="n" id="evn">0</span><span class="l">of <span id="evt">0</span> done</span><div class="meter"><i id="evm"></i></div></div></div>
+  <div id="evlist"></div>
+  <div class="note pink"><b>Your own work, referenced.</b> When you hand in, you sign a declaration that the work is your own, every source is referenced, and the work has been kept confidential. Keep a list of every source, asset and sound you use as you go (Appendix I, Asset and credits log), not the night before the deadline.</div>
+</div></section>
+
+<!-- ============ 09 GLOSSARY ============ -->
+<section class="page" id="p9" hidden><div class="wrap">
+  <span class="tag">09 — Glossary</span>
+  <h2>Talk like a <em>developer</em></h2>
+  <div class="tools"><input class="search" id="search" placeholder="Search terms…" aria-label="Search the glossary"><span class="count" id="gcount"></span></div>
+  <div id="glist"></div>
+</div></section>
+
+<footer class="site-footer"><div class="wrap">
+  <p>Unit B2 Creative Industry Response · BTEC Level 3 National Extended Diploma in Creative Media Practice · Belfast Met, Castlereagh · Assessor: James Bell.</p>
+  <p>Your play log, worksheet and checklist are stored only in this browser. Export them regularly. Clearing your browser data deletes them.</p>
+</div></footer>
+</div>
+<script>
+var $=function(i){return document.getElementById(i);};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}
+
+/* ================= SETTINGS (edit these) ================= */
+var CONFIG={
+ issued:"1 December 2026", deadline:"18 May 2027", resub:"31 May 2027",
+ targetGames:10, targetGenres:3,
+ rules:[
+  ["Release on itch.io","Your finished game is released on itch.io. The brief's target stores (Google Play or Steam) shape how you design it: controls, screen size, price and store page."],
+  ["No AI","You are not allowed to use AI to make this game: no AI code, art, music, voices or writing. Every asset is made by you, or is properly licensed and credited."],
+  ["Your own work, referenced","Every source, asset and piece of feedback is recorded and credited. You sign a declaration of authenticity when you hand in."],
+  ["Organised and on time","Your portfolio is submitted organised and on time. Resubmission is only possible if you met the first deadline."]
+ ]
+};
+
+/* ================= AUDIO ================= */
+var Snd={ctx:null,on:false,mus:null,timer:null,
+ boot:function(){if(this.ctx)return;var C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+  this.ctx=new C();this.mus=this.ctx.createGain();this.mus.gain.value=.11;this.mus.connect(this.ctx.destination);},
+ hz:function(n){return 440*Math.pow(2,(n-69)/12);},
+ note:function(n,at,dur,type,vol,dest){if(!this.on||!this.ctx)return;
+  var o=this.ctx.createOscillator(),g=this.ctx.createGain();
+  o.type=type||"square";o.frequency.value=this.hz(n);
+  g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol,at+.01);
+  g.gain.exponentialRampToValueAtTime(.0001,at+dur);
+  o.connect(g);g.connect(dest||this.ctx.destination);o.start(at);o.stop(at+dur+.05);},
+ fx:function(k){if(!this.on||!this.ctx)return;var t=this.ctx.currentTime;
+  var bank={blip:[[81,0,.05,"square",.12]],move:[[74,0,.04,"square",.10]],
+   pick:[[76,0,.06,"square",.12],[83,.05,.09,"square",.10]],
+   open:[[69,0,.05,"triangle",.13],[76,.05,.08,"triangle",.11]],
+   save:[[72,0,.07,"square",.13],[79,.07,.12,"square",.13]],
+   unlock:[[72,0,.08,"square",.13],[76,.08,.08,"square",.13],[79,.16,.08,"square",.13],[84,.24,.28,"square",.14],[60,.24,.34,"triangle",.11]],
+   done:[[72,0,.1,"square",.14],[76,.1,.1,"square",.14],[79,.2,.1,"square",.14],[84,.3,.1,"square",.14],[88,.4,.45,"square",.15],[48,.4,.5,"triangle",.12]]};
+  var s=bank[k]||[];for(var i=0;i<s.length;i++){var n=s[i];this.note(n[0],t+n[1],n[2],n[3],n[4]);}},
+ loop:function(){if(!this.on||!this.ctx)return;var self=this,b=.3,t0=this.ctx.currentTime+.05;
+  var bars=[[45,[57,60,64]],[41,[53,57,60]],[43,[55,59,62]],[40,[52,55,59]]];
+  bars.forEach(function(ch,i){var s=t0+i*b*8;
+   for(var k=0;k<8;k+=2) self.note(ch[0]-12,s+k*b,b*1.35,"triangle",.15,self.mus);
+   var arp=[ch[1][0],ch[1][1],ch[1][2],ch[1][1],ch[1][0]+12,ch[1][2],ch[1][1],ch[1][2]];
+   arp.forEach(function(n,j){self.note(n,s+j*b,.18,"square",.05,self.mus);});});
+  this.timer=setTimeout(function(){self.loop();},4*8*b*1000);},
+ toggle:function(){this.boot();if(!this.ctx)return false;
+  if(this.ctx.state==="suspended")this.ctx.resume();
+  this.on=!this.on;if(this.on){this.loop();this.fx("blip");}else{clearTimeout(this.timer);}
+  return this.on;}};
+$("sound").addEventListener("click",function(){var on=Snd.toggle();
+  this.textContent=on?"♪ Sound on":"♪ Sound off";this.setAttribute("aria-pressed",String(on));});
+
+var tt;
+function toast(m,l){var t=$("toast");t.querySelector(".m").textContent=m;
+  t.querySelector(".l").textContent=l||"Unlocked";t.classList.add("up");
+  clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("up");},2500);}
+
+function download(name,text,type){
+  var b=new Blob([text],{type:type||"text/plain"}),a=document.createElement("a");
+  a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);}
+function copyText(t){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast("Copied","Clipboard");},function(){fallback();});}
+  else fallback();
+  function fallback(){var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");toast("Copied","Clipboard");}catch(e){toast("Select and copy by hand","Clipboard");}ta.remove();}}
+
+/* ================= GLOSSARY ================= */
+var TERMS={
+ gdd:["Game design document (GDD)","The plan for the whole game: concept, core loop, controls, mechanics, levels, art, sound, UI, win and lose. A working document you update as the game changes, with a change history."],
+ loop:["Core loop","The set of actions the player repeats again and again, written as verbs. Explore, fight, loot, upgrade, explore. If the loop isn't fun, nothing else will save the game."],
+ hook:["Hook","The one thing that makes someone pick your game over everything else. Usually visible in the first screenshot or the first ten seconds of a trailer."],
+ usp:["USP (unique selling point)","What your game offers that its competitors don't. It doesn't have to be revolutionary; a familiar game with one clear difference is a USP."],
+ pillars:["Design pillars","Three or so short statements about what the game must always be. Every decision gets checked against them. Feature doesn't serve a pillar? Cut it."],
+ pitch:["Elevator pitch","Your game in one sentence. If you can't say it in one sentence, you don't know what you're making yet."],
+ treatment:["Treatment","A short written description of the game's concept, story, look and feel, written before production to communicate the idea."],
+ scope:["Scope","How big the game is: levels, characters, features, content. Scope creep is when it keeps growing until it can't be finished."],
+ mvp:["Minimum viable product (MVP)","The smallest version of the game that is complete and playable. Build this first; everything else is extra."],
+ proto:["Prototype","A rough, quick build to test one idea, usually with grey boxes and no art. Its job is to answer a question, not to look good."],
+ greybox:["Grey-boxing","Building a level or mechanic out of plain shapes to test layout and feel before any art is made."],
+ slice:["Vertical slice","One small part of the game finished to release quality, with real art, sound, UI and feedback. It proves the whole game can look and feel as planned."],
+ alpha:["Alpha","Every feature is in, even if rough. Other people start playing it."],
+ beta:["Beta","All content is in. No new features: only bug fixes, balancing and polish."],
+ rc:["Release candidate","A build you believe could ship, tested before release."],
+ playtest:["Playtest","Watching someone else play your game without helping them, and writing down where they get stuck, bored or confused."],
+ bug:["Bug tracker","A list of every bug found: what happened, how to make it happen again, how serious it is, and whether it's fixed."],
+ vc:["Version control","Saving the history of your project (for example with Git) so you can go back if something breaks. Back up every day."],
+ risk:["Risk log","A list of what could go wrong, how likely it is, how bad it would be, and what you'll do about it."],
+ milestone:["Milestone","A checkpoint with a date: prototype done, vertical slice done, alpha, beta, release."],
+ gantt:["Gantt chart","A chart of tasks against time, showing what happens when and what depends on what."],
+ devlog:["Devlog","A development diary, often public. What you did, what went wrong, what you changed and why. Great evidence for problem solving."],
+ onboarding:["Onboarding","How a game teaches a new player to play. Good onboarding teaches by doing, not by walls of text."],
+ juice:["Juice","Small bits of feedback that make actions feel good: screen shake, hit pause, particles, sound, squash and stretch."],
+ primary:["Primary research","Research you do yourself: playing games, playtesting, surveys and interviews."],
+ secondary:["Secondary research","Research other people have done: store data, articles, talks, postmortems and books."],
+ tags:["Tags","Labels on a store page (Roguelite, Cosy, Pixel Graphics) that decide which players see a game. Studying tags tells you how a market is divided."],
+ capsule:["Capsule art","The main image for a game on a store page and in lists. Often the only thing a player sees before deciding whether to click."],
+ wishlist:["Wishlist","On Steam, a player saving a game they're interested in. Studios watch wishlists closely, but not every wishlist becomes a sale."],
+ premium:["Premium","Pay once, own the game. Most indie games on Steam work this way."],
+ f2p:["Free-to-play (F2P)","Free to download, earning money from adverts or in-game purchases. Common on Google Play; hard to make work for a small game."],
+ ea:["Early access","Releasing an unfinished game for sale and finishing it with players' feedback."],
+ comps:["Comparable titles (comps)","Existing games similar to yours that you use to show the market exists and to explain how yours is different."],
+ audience:["Target audience","The specific group of players you are making the game for: what they play, where, how often, and what they'd pay."],
+ postmortem:["Postmortem","A developer's honest look back at a finished project: what went right and what went wrong. Lots are free to read and watch."],
+ store:["Store page","A game's page on Steam, Google Play or itch.io: capsule, screenshots, trailer, description, tags and price. It is the game's advert."],
+ credits:["Asset and credits log","A record of every asset and sound you didn't make yourself: where it came from, its licence, and how you credited it."],
+ reflect:["Critical reflection","Explaining what you did, why, what happened, and what you would change, including what didn't work. Not just a diary of events."]
+};
+function gloss(h){return String(h).replace(/\{\{(\w+)\|(.*?)\}\}/g,function(m,k,t){
+  return TERMS[k]?'<button class="gl" type="button" data-t="'+k+'">'+t+'</button>':t;});}
+var popOpen=null;
+function closePop(){$("pop").hidden=true;popOpen=null;}
+document.addEventListener("click",function(e){
+  var b=e.target.closest(".gl");
+  if(!b){if(!e.target.closest("#pop"))closePop();return;}
+  e.preventDefault();e.stopPropagation();
+  if(popOpen===b){closePop();return;}
+  var t=TERMS[b.dataset.t],p=$("pop");
+  p.innerHTML="<b>"+t[0]+"</b>"+t[1];p.hidden=false;
+  var r=b.getBoundingClientRect(),w=Math.min(330,window.innerWidth-24),x=r.left+window.scrollX;
+  p.style.width=w+"px";
+  if(x+w>window.innerWidth-12)x=window.innerWidth-w-12;
+  p.style.left=Math.max(12,x)+"px";p.style.top=(r.bottom+window.scrollY+8)+"px";
+  popOpen=b;Snd.fx("open");
+},true);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closePop();});
+window.addEventListener("scroll",function(){if(popOpen)closePop();},{passive:true});
+function renderGloss(){
+  var q=$("search").value.toLowerCase().trim();
+  var keys=Object.keys(TERMS).filter(function(k){
+    return !q||(TERMS[k][0]+" "+TERMS[k][1]).toLowerCase().indexOf(q)>-1;
+  }).sort(function(a,b){return TERMS[a][0].localeCompare(TERMS[b][0]);});
+  $("gcount").textContent=keys.length+" of "+Object.keys(TERMS).length+" terms";
+  $("glist").innerHTML=keys.length?keys.map(function(k){
+    return '<div class="entry"><b>'+TERMS[k][0]+"</b><p>"+TERMS[k][1]+"</p></div>";
+  }).join(""):'<div class="entry"><p>Nothing matches that. Try a shorter word.</p></div>';
+}
+
+/* glossary links written into the static pages */
+Array.prototype.forEach.call(document.querySelectorAll(".page"),function(s){s.innerHTML=gloss(s.innerHTML);});
+$("search").addEventListener("input",renderGloss);
+
+/* ================= 01 BRIEF ================= */
+function shortDate(s){var p=s.split(" ");return p[0]+" "+p[1].slice(0,3);}
+$("cIssue").textContent=shortDate(CONFIG.issued);$("cIssueFull").textContent=CONFIG.issued;
+$("cDue").textContent=shortDate(CONFIG.deadline);$("cDueFull").textContent=CONFIG.deadline;
+$("cResub").textContent=shortDate(CONFIG.resub);$("cResubFull").textContent=CONFIG.resub;
+$("rules").innerHTML=CONFIG.rules.map(function(r,i){
+  return '<div class="card'+(i===1?" tint-p":"")+'"><h4>'+esc(r[0])+'</h4><p>'+esc(r[1])+'</p></div>';}).join("");
+$("tGames").textContent=CONFIG.targetGames;$("tGenres").textContent=CONFIG.targetGenres;
+
+/* ================= 02 PLAN ================= */
+var BOOK="https://gamesdevni.site/book/";
+var PHASES=[
+ {d:"1 December 2026",t:"Brief issued",x:"Read it, then read this guide.",c:"hot"},
+ {d:"December (now)",t:"Play and log",x:"Play at least "+CONFIG.targetGames+" games across "+CONFIG.targetGenres+" genres. Read the store pages and reviews. Fill in the play log.",c:"now"},
+ {d:"Suggested: January",t:"Find your gap, then present your initial intentions",x:"Turn the research into an idea, an audience and a one-page pitch. Present it and listen to the feedback."},
+ {d:"Suggested: January to February",t:"Pre-production",x:"Game design document v1, mind map, moodboards, feature list, schedule and risk log."},
+ {d:"Suggested: February",t:"Prototype",x:"Grey-box the core loop. Test it on other people. Change it while it's cheap."},
+ {d:"Suggested: March",t:"Vertical slice",x:"One level finished to release quality: real art, sound, UI and feedback."},
+ {d:"Suggested: March to April",t:"Production, then alpha",x:"Build the rest. Back up every day, make a playable build every week, keep the devlog going. Alpha: every feature in, playtesting starts."},
+ {d:"Suggested: April to early May",t:"Beta, testing and release preparation",x:"No new features. Fix, balance, polish. Build the store page, trailer and screenshots."},
+ {d:CONFIG.deadline,t:"Deadline: game, GDD, portfolio and final presentation",x:"Release, present, and hand in an organised portfolio on time.",c:"hot"},
+ {d:CONFIG.resub,t:"Resubmission deadline",x:"Only if you met the first deadline and resubmission is authorised."}
+];
+$("timeline").innerHTML=PHASES.map(function(p){
+  return '<div class="ev'+(p.c?" "+p.c:"")+'"><div class="d">'+esc(p.d)+'</div><div class="t">'+esc(p.t)+'</div><div class="x">'+esc(p.x)+'</div></div>';}).join("");
+
+/* ================= 03 SOURCES ================= */
+var SOURCES=[
+ ["Steam store pages","https://store.steampowered.com/","Price, tags, review score and count, release date, screenshots and trailer for any PC game. Use the tag pages to see what sells in a genre."],
+ ["SteamDB","https://steamdb.info/","Player numbers, followers, price history and charts for Steam games. Useful for spotting trends over time."],
+ ["itch.io","https://itch.io/games","Where your game will be released. Browse by tag, top sellers and 'new and popular' to see what small indie games look like and cost."],
+ ["Google Play","https://play.google.com/store/games","Charts, ratings, download bands and reviews for mobile games. Look at how free games make their money."],
+ ["Forged in Formation on Steam","https://store.steampowered.com/app/5622490/Forged_in_Formation/","A real indie store page from this course's own studio. Compare it with the games you research, and read the book to see how it was built."],
+ ["Hold the Line: The Making of Forged in Formation",BOOK,"The making-of book: market research, pitch, GDD, planning, testing, Steam and itch.io release, with templates."]
+];
+$("sources").innerHTML=SOURCES.map(function(s){
+  return '<a class="lk" href="'+s[1]+'" target="_blank" rel="noopener"><b>'+esc(s[0])+' ↗</b><span class="u">'+esc(s[1])+'</span><span class="d">'+esc(s[2])+'</span></a>';}).join("")+
+  '<div class="card"><h4>Talks, postmortems and devlogs</h4><p>Developers often explain exactly why their game worked or failed. Search for the developer of a game in your log and "postmortem" or "devlog", and look for conference talks such as GDC. Record the title, speaker, date and link like any other source.</p></div>';
+
+/* ================= 04 PLAY LOG ================= */
+var LOGKEY="b2-playlog-v1";
+var LOG=load(LOGKEY,[]);
+var RATES=[["hook","Hook"],["clarity","Clarity (teaches well)"],["feel","Feel (controls, juice)"],["look","Look and sound"],["pull","Pull to keep playing"]];
+var GENRES=["Platformer","Roguelite","Roguelike","Metroidvania","Puzzle","Survival","Horror","Shooter","Racing","Strategy","Tower defence","Simulation / management","Cosy","Narrative / visual novel","Rhythm","Fighting","Sports","Idle / clicker","Party / local multiplayer","Deckbuilder","RPG","Action-adventure","Stealth","Sandbox"];
+$("genres").innerHTML=GENRES.map(function(g){return '<option value="'+g+'">';}).join("");
+var FIELDS=["title","dev","store","genre","dim","mins","price","model","reviews","checked","link","promise","hook","loop","first","worked","annoyed","art","rev","steal","avoid"];
+var cur={r:{}},editing=null;
+
+$("rates").innerHTML=RATES.map(function(r){
+  return '<div class="rate"><span class="lb">'+r[1]+'</span><div class="pips" data-r="'+r[0]+'">'+[1,2,3,4,5].map(function(n){
+    return '<button type="button" data-v="'+n+'" aria-pressed="false" aria-label="'+r[1]+' '+n+'">'+n+'</button>';}).join("")+'</div></div>';}).join("");
+function paintRates(){Array.prototype.forEach.call(document.querySelectorAll("#rates .pips"),function(p){
+  var v=cur.r[p.dataset.r]||0;Array.prototype.forEach.call(p.querySelectorAll("button"),function(b){b.setAttribute("aria-pressed",String(+b.dataset.v<=v&&v>0));});});}
+$("rates").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+  var k=b.parentNode.dataset.r,v=+b.dataset.v;cur.r[k]=(cur.r[k]===v?0:v);paintRates();Snd.fx("move");});
+
+var VAGUE=["fun","good","cool","nice","bad","boring","great","amazing","awesome","interesting","addictive","epic","alright","ok","okay","decent","mid"];
+var WHY=/\b(because|so that|so it|so the|which|that means|means|made me|makes|caused|since|as it|as the|due to)\b/i;
+function vagueIn(t){var found=[];String(t||"").toLowerCase().replace(/[a-z']+/g,function(w){if(VAGUE.indexOf(w)>-1&&found.indexOf(w)<0)found.push(w);});return found;}
+function readForm(){var e={};FIELDS.forEach(function(f){e[f]=$("f_"+f).value.trim();});e.r=JSON.parse(JSON.stringify(cur.r));return e;}
+function checks(e){
+  var out=[],v=[];
+  ["promise","hook","worked","annoyed","art","rev"].forEach(function(f){v=v.concat(vagueIn(e[f]));});
+  v=v.filter(function(w,i){return v.indexOf(w)===i;});
+  out.push(e.title?["ok","Title"]:["bad","Needs a title"]);
+  out.push(e.loop?["ok","Core loop"]:["warn","Add the core loop"]);
+  out.push((WHY.test(e.worked)&&WHY.test(e.annoyed))?["ok","Says why"]:["warn","Say why, not just what"]);
+  out.push(v.length?["bad","Vague: "+v.join(", ")+" (meaning what?)"]:["ok","No vague words"]);
+  out.push(e.rev?["ok","Reviews read"]:["warn","Read the reviews"]);
+  out.push((e.checked&&(e.link||e.price))?["ok","Source dated"]:["warn","Add date checked and link"]);
+  out.push((e.steal&&e.avoid)?["ok","Steal and avoid"]:["warn","Add steal and avoid"]);
+  var nr=RATES.filter(function(r){return e.r&&e.r[r[0]];}).length;
+  out.push(nr===RATES.length?["ok","Rated"]:["warn","Rate all five"]);
+  return out;}
+function quality(e){var c=checks(e);return c.filter(function(x){return x[0]==="ok";}).length+"/"+c.length;}
+function paintChecks(){$("checks").innerHTML=checks(readForm()).map(function(c){return '<span class="chip '+c[0]+'">'+esc(c[1])+'</span>';}).join("");}
+$("logform").addEventListener("input",paintChecks);
+$("rates").addEventListener("click",paintChecks);
+
+function clearForm(){FIELDS.forEach(function(f){var el=$("f_"+f);el.value=el.tagName==="SELECT"?el.options[0].value:"";});
+  $("f_checked").value=new Date().toISOString().slice(0,10);
+  cur={r:{}};editing=null;$("formtitle").textContent="Log a game";$("savebtn").textContent="Save entry";paintRates();paintChecks();}
+$("clearbtn").addEventListener("click",function(){clearForm();Snd.fx("blip");});
+$("logform").addEventListener("submit",function(ev){ev.preventDefault();
+  var e=readForm();if(!e.title){$("f_title").focus();return;}
+  e.id=editing||("g"+Date.now());e.saved=new Date().toISOString();
+  var i=LOG.findIndex(function(x){return x.id===e.id;});
+  var before=LOG.length;
+  if(i>-1)LOG[i]=e;else LOG.push(e);
+  if(!save(LOGKEY,LOG))toast("This browser won't save. Export now!","Warning");
+  else toast(i>-1?"Entry updated":"Saved: "+e.title,"Play log");
+  Snd.fx("save");
+  if(i<0&&before<CONFIG.targetGames&&LOG.length===CONFIG.targetGames){setTimeout(function(){toast(CONFIG.targetGames+" games logged!","Target reached");Snd.fx("done");},1300);}
+  clearForm();renderLog();renderPatterns();});
+
+function edit(id){var e=LOG.find(function(x){return x.id===id;});if(!e)return;
+  FIELDS.forEach(function(f){$("f_"+f).value=e[f]||"";});cur={r:JSON.parse(JSON.stringify(e.r||{}))};editing=id;
+  $("formtitle").textContent="Editing: "+e.title;$("savebtn").textContent="Update entry";paintRates();paintChecks();
+  $("logform").scrollIntoView({behavior:"smooth",block:"start"});}
+function del(id){var e=LOG.find(function(x){return x.id===id;});if(!e)return;
+  if(!window.confirm("Delete "+e.title+" from your play log? This can't be undone unless you have a backup."))return;
+  LOG=LOG.filter(function(x){return x.id!==id;});save(LOGKEY,LOG);renderLog();renderPatterns();}
+
+function avg(e){var v=RATES.map(function(r){return e.r&&e.r[r[0]]||0;}).filter(Boolean);return v.length?v.reduce(function(a,b){return a+b;},0)/v.length:0;}
+function genreSet(){var s={};LOG.forEach(function(e){if(e.genre)s[e.genre.toLowerCase().trim()]=e.genre;});return Object.keys(s).map(function(k){return s[k];});}
+function renderStats(){
+  var g=genreSet(),mins=LOG.reduce(function(a,e){return a+(+e.mins||0);},0);
+  var paid=LOG.filter(function(e){return e.price&&!/free/i.test(e.price)&&!/^£?0(\.00)?$/.test(e.price);}).length;
+  var d2=LOG.filter(function(e){return e.dim==="2D";}).length,d3=LOG.filter(function(e){return e.dim==="3D";}).length;
+  var thin=LOG.filter(function(e){var c=checks(e);return c.filter(function(x){return x[0]!=="ok";}).length>2;}).length;
+  function st(n,l,pct,c){return '<div class="stat"><span class="n">'+n+'</span><span class="l">'+l+'</span>'+(pct!=null?'<div class="meter"><i style="width:'+Math.min(100,pct)+'%;'+(c?"background:"+c:"")+'"></i></div>':"")+'</div>';}
+  $("stats").innerHTML=st(LOG.length+"/"+CONFIG.targetGames,"games logged",LOG.length/CONFIG.targetGames*100)+
+    st(g.length+"/"+CONFIG.targetGenres,"genres covered",g.length/CONFIG.targetGenres*100,"var(--teal)")+
+    st((mins/60).toFixed(1),"hours played")+
+    st(d2+" · "+d3,"2D · 3D")+
+    st(paid+" · "+(LOG.length-paid),"paid · free/unknown")+
+    st(thin,"entries need work",null);}
+function renderLog(){
+  renderStats();
+  if(!LOG.length){$("loglist").innerHTML='<div class="empty">No games logged yet. Your first entry goes in the form above.</div>';$("cmp").innerHTML="";return;}
+  $("loglist").innerHTML=LOG.slice().reverse().map(function(e){
+    var c=checks(e),bad=c.filter(function(x){return x[0]!=="ok";});
+    return '<div class="log"><div class="log-h"><div><b>'+esc(e.title)+'</b><span class="meta">'+esc([e.dev,e.store,e.genre,e.dim,e.price,e.mins?e.mins+" min":""].filter(Boolean).join(" · "))+'</span></div>'+
+      '<div class="log-acts"><span class="pill">'+quality(e)+' checks</span><button class="mini" type="button" data-edit="'+e.id+'">Edit</button><button class="mini" type="button" data-del="'+e.id+'">Delete</button></div></div>'+
+      (e.hook?'<p><b>Hook:</b> '+esc(e.hook)+'</p>':"")+(e.loop?'<p><b>Loop:</b> '+esc(e.loop)+'</p>':"")+
+      (bad.length?'<div class="chips" style="margin-top:8px">'+bad.map(function(x){return '<span class="chip '+x[0]+'">'+esc(x[1])+'</span>';}).join("")+'</div>':"")+'</div>';}).join("");
+  renderCmp();}
+$("loglist").addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;
+  if(b.dataset.edit)edit(b.dataset.edit);if(b.dataset.del)del(b.dataset.del);});
+
+var sortKey="avg",sortDir=-1;
+function renderCmp(){
+  var cols=[["title","Game"],["genre","Genre"],["price","Price"]].concat(RATES.map(function(r){return [r[0],r[1].split(" ")[0]];})).concat([["avg","Avg"]]);
+  var rows=LOG.map(function(e){var o={title:e.title,genre:e.genre||"",price:e.price||"",avg:avg(e)};RATES.forEach(function(r){o[r[0]]=e.r&&e.r[r[0]]||0;});return o;});
+  rows.sort(function(a,b){var x=a[sortKey],y=b[sortKey];if(typeof x==="number")return (x-y)*sortDir;return String(x).localeCompare(String(y))*sortDir;});
+  $("cmp").innerHTML='<thead><tr>'+cols.map(function(c){return '<th><button class="sortbtn" type="button" data-k="'+c[0]+'">'+c[1]+(sortKey===c[0]?(sortDir<0?" ▼":" ▲"):"")+'</button></th>';}).join("")+'</tr></thead><tbody>'+
+    rows.map(function(o){return '<tr>'+cols.map(function(c){var v=o[c[0]];
+      if(c[0]==="avg")return '<td class="num">'+(v?v.toFixed(1):"–")+'</td>';
+      if(typeof v==="number")return '<td class="num">'+(v||"–")+'</td>';return '<td>'+esc(v)+'</td>';}).join("")+'</tr>';}).join("")+'</tbody>';}
+$("cmp").addEventListener("click",function(ev){var b=ev.target.closest(".sortbtn");if(!b)return;
+  if(sortKey===b.dataset.k)sortDir*=-1;else{sortKey=b.dataset.k;sortDir=(b.dataset.k==="title"||b.dataset.k==="genre"||b.dataset.k==="price")?1:-1;}renderCmp();Snd.fx("move");});
+
+var LABELS={promise:"Store page promises",hook:"Hook",loop:"Core loop",first:"First five minutes",worked:"What worked",annoyed:"What annoyed me",art:"Art style and sound",rev:"What the reviews say",steal:"Steal",avoid:"Avoid"};
+function logMd(){
+  var g=genreSet();
+  var s="# Unit B2 market research: play log\n\nExported "+new Date().toLocaleDateString("en-GB")+". "+LOG.length+" games, "+g.length+" genres ("+g.join(", ")+").\n\n";
+  LOG.forEach(function(e,i){
+    s+="## "+(i+1)+". "+e.title+"\n\n";
+    s+="- Developer: "+(e.dev||"–")+"\n- Played on: "+e.store+" · "+(e.genre||"–")+" · "+e.dim+" · "+(e.mins||"?")+" minutes\n";
+    s+="- Price and model: "+(e.price||"–")+" · "+e.model+"\n- Reviews: "+(e.reviews||"–")+"\n- Source: "+(e.link||"–")+" (checked "+(e.checked||"–")+")\n";
+    s+="- Ratings: "+RATES.map(function(r){return r[1].split(" (")[0]+" "+(e.r&&e.r[r[0]]||"–");}).join(", ")+"\n\n";
+    Object.keys(LABELS).forEach(function(k){if(e[k])s+="**"+LABELS[k]+":** "+e[k]+"\n\n";});
+  });
+  return s;}
+function csvCell(v){v=String(v==null?"":v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+$("expmd").addEventListener("click",function(){if(!LOG.length){toast("Nothing to export yet","Play log");return;}download("B2_play_log.md",logMd(),"text/markdown");Snd.fx("pick");});
+$("expcsv").addEventListener("click",function(){if(!LOG.length){toast("Nothing to export yet","Play log");return;}
+  var head=FIELDS.concat(RATES.map(function(r){return "rate_"+r[0];}));
+  var rows=[head.join(",")].concat(LOG.map(function(e){return FIELDS.map(function(f){return csvCell(e[f]);}).concat(RATES.map(function(r){return e.r&&e.r[r[0]]||"";})).join(",");}));
+  download("B2_play_log.csv","﻿"+rows.join("\n"),"text/csv");Snd.fx("pick");});
+$("expjson").addEventListener("click",function(){download("B2_backup.json",JSON.stringify({log:LOG,gap:GAP,ev:EV},null,1),"application/json");Snd.fx("pick");});
+$("impjson").addEventListener("click",function(){$("impfile").click();});
+$("impfile").addEventListener("change",function(){var f=this.files[0];if(!f)return;var r=new FileReader();
+  r.onload=function(){try{var d=JSON.parse(r.result);
+    if(!d||!Array.isArray(d.log))throw new Error("not a backup");
+    if(LOG.length&&!window.confirm("Replace your current play log ("+LOG.length+" games) with the backup ("+d.log.length+" games)?"))return;
+    LOG=d.log;save(LOGKEY,LOG);if(d.gap){GAP=d.gap;save(GAPKEY,GAP);fillGap();}if(d.ev){EV=d.ev;save(EVKEY,EV);renderEv();}
+    renderLog();renderPatterns();toast("Backup restored","Play log");Snd.fx("done");
+  }catch(e){toast("That file isn't a B2 backup","Restore");}};r.readAsText(f);this.value="";});
+
+/* ================= 05 GAP ================= */
+var GAPKEY="b2-gap-v1",GAP=load(GAPKEY,{});
+var GFIELDS=["love","hate","miss","who","where","pay","store","gap","comps","pitch","pillars"];
+var SCOPE=[
+ ["one","I can explain the game in one sentence."],
+ ["loop","I could get the core loop playable in grey boxes within about two weeks."],
+ ["assets","I can make every asset myself, without AI, or find properly licensed ones and credit them."],
+ ["alone","One person could finish it by "+CONFIG.deadline+", with time left for testing."],
+ ["online","It does not depend on online multiplayer."],
+ ["small","There is a smaller version of it I would still be proud of."],
+ ["store","It suits the target store's controls and screen (touch for Google Play; keyboard or controller for Steam)."]
+];
+$("scope").innerHTML=SCOPE.map(function(s){return '<div class="ci"><input type="checkbox" id="sc_'+s[0]+'"><label for="sc_'+s[0]+'"><b>'+esc(s[1])+'</b></label></div>';}).join("");
+function fillGap(){GFIELDS.forEach(function(f){$("g_"+f).value=GAP[f]||"";});SCOPE.forEach(function(s){$("sc_"+s[0]).checked=!!(GAP.scope&&GAP.scope[s[0]]);});}
+function readGap(){GFIELDS.forEach(function(f){GAP[f]=$("g_"+f).value.trim();});GAP.scope={};SCOPE.forEach(function(s){GAP.scope[s[0]]=$("sc_"+s[0]).checked;});save(GAPKEY,GAP);}
+$("gapform").addEventListener("input",readGap);$("gapform").addEventListener("change",readGap);
+function renderPatterns(){
+  function col(title,key,cls){var items=LOG.filter(function(e){return e[key];});
+    return '<div class="card '+cls+'"><h4>'+title+'</h4>'+(items.length?'<ul style="margin:0;padding-left:18px;font-size:14px">'+items.map(function(e){return '<li><b>'+esc(e.title)+':</b> '+esc(e[key])+'</li>';}).join("")+'</ul>':'<p class="hint" style="color:inherit">Nothing in your log yet.</p>')+'</div>';}
+  $("patterns").innerHTML=col("Steal","steal","")+col("Avoid","avoid","")+col("Reviews say","rev","");}
+function outline(){readGap();
+  var no=SCOPE.filter(function(s){return !GAP.scope[s[0]];});
+  var g=genreSet();
+  return "# Initial intentions: [your game title]\n\n"+
+  "## The research\n"+LOG.length+(LOG.length===1?" game":" games")+" played and logged across "+g.length+(g.length===1?" genre":" genres")+(g.length?" ("+g.join(", ")+")":"")+".\n\n"+
+  "Players love:\n"+(GAP.love||"[fill in]")+"\n\nPlayers complain about:\n"+(GAP.hate||"[fill in]")+"\n\nMissing from the market:\n"+(GAP.miss||"[fill in]")+"\n\n"+
+  "## The audience\nWho: "+(GAP.who||"[fill in]")+"\nWhere and how they play: "+(GAP.where||"[fill in]")+"\nWhat they'd pay: "+(GAP.pay||"[fill in]")+"\nTarget store: "+(GAP.store||"[fill in]")+"\n\n"+
+  "## The gap\n"+(GAP.gap||"[fill in]")+"\n\nComparable games:\n"+(GAP.comps||"[fill in]")+"\n\n"+
+  "## The idea\nElevator pitch: "+(GAP.pitch||"[fill in]")+"\n\nDesign pillars:\n"+(GAP.pillars||"[fill in]")+"\n\n"+
+  "## Risks from the scope check\n"+(no.length?no.map(function(s){return "- Not yet: "+s[1];}).join("\n"):"- None flagged. Check again after feedback.")+"\n\n"+
+  "## What I want feedback on\n- [your question]\n";}
+$("genout").addEventListener("click",function(){$("out").textContent=outline();$("out").hidden=false;Snd.fx("done");});
+$("copyout").addEventListener("click",function(){copyText(outline());});
+$("dlout").addEventListener("click",function(){download("B2_initial_intentions.md",outline(),"text/markdown");});
+
+/* ================= 06 STAGES ================= */
+var T="https://gamesdevni.site/book/templates/";
+var STAGES=[
+ {t:"Initial intentions presentation",ac:"B2.1 · B2.5",what:"A short presentation of your idea, informed by research, explaining how it meets the brief and who it is for. Your first chance to communicate the game and get feedback.",
+  make:["Your research summary and the gap you found","Audience and target store","Elevator pitch, design pillars and comparable games","Early sketches or references","Questions you want feedback on"],
+  book:"Chapter 1, The spark; Chapter 2, Market research",tpl:[["A_One_page_pitch.docx","One-page pitch"],["B_Competitor_research.docx","Competitor research"]]},
+ {t:"Treatment or pitch",ac:"B2.2 · B2.5",what:"The idea written up properly after feedback: concept, story if any, look and feel, and why it will sell to your audience.",
+  make:["One-page pitch, updated after feedback","What changed and why"],book:"Chapter 1, The spark",tpl:[["A_One_page_pitch.docx","One-page pitch"]]},
+ {t:"Pre-production and the game design document",ac:"B2.1 · B2.4 · B2.5",what:"Plan the whole game on paper: mind map, moodboards, concept art, and the GDD (overview, core loop, controls, mechanics, levels, characters, art, sound, UI, win and lose), with a change history.",
+  make:["Mind map and moodboards","Concept art","GDD v1, then dated updates","Feature list: must have, should have, could have"],book:"Chapter 3, Pre-production",
+  tpl:[["C_Mind_map_and_moodboard_checklist.docx","Mind map and moodboard checklist"],["D_Game_design_document.docx","Game design document"],["E_Feature_list.docx","Feature list"]]},
+ {t:"Planning, scope and risk",ac:"B2.4",what:"Break the project into manageable parts with dates, and decide in advance what you'll cut if you fall behind. This is project management, and it's assessed.",
+  make:["Weekly schedule or Gantt chart","Risk log","Decision log: what you decided, why, and what it cost"],book:"Chapter 4, Planning, scope and the Gantt chart",
+  tpl:[["F_Weekly_schedule.docx","Weekly schedule"],["G_Risk_log.docx","Risk log"],["H_Decision_log.docx","Decision log"]]},
+ {t:"Prototypes",ac:"B2.2 · B2.3",what:"A series of rough builds testing one question each, starting with the core loop in grey boxes. Try different techniques and compare them. Show the series, not just the last one.",
+  make:["Grey-box prototype of the core loop","Short videos or screenshots of each prototype","What each one taught you"],book:"The indie game pipeline; Chapter 5, Level design",tpl:[]},
+ {t:"Production and the vertical slice",ac:"B2.3 · B2.4",what:"One level to release quality, then the rest of the game. Save to version control every day, make a playable build every week, and log every asset you didn't make.",
+  make:["Vertical slice build","Weekly builds","Asset and credits log","Permission forms for any voices, photos or names you use"],book:"Chapter 5, Level design",
+  tpl:[["I_Asset_and_credits_log.docx","Asset and credits log"],["M_Permission_for_voices_photos_or_names.docx","Permission for voices, photos or names"]]},
+ {t:"Testing and feedback",ac:"B2.2 · B2.5",what:"Other people play your game while you watch without helping. Record where they get stuck, what they say, and what you changed because of it.",
+  make:["Test plan","Playtest feedback forms","Bug tracker","Before-and-after evidence of changes"],book:"Chapter 6, Testing",
+  tpl:[["J_Test_plan.docx","Test plan"],["K_Playtest_feedback_form.docx","Playtest feedback form"],["L_Bug_tracker.docx","Bug tracker"]]},
+ {t:"Tough decisions and moved deadlines",ac:"B2.2 · B2.4",what:"Every project hits problems. What matters is that you spot them, compare options, decide, and record why. Cutting a feature on purpose is professional; running out of time isn't.",
+  make:["Decision log entries","Updated schedule after a slip","Reflection on what you'd do differently"],book:"Chapter 7, Tough decisions and graphics changes; Chapter 8, Deadlines that moved",tpl:[["H_Decision_log.docx","Decision log"]]},
+ {t:"Devlog and critical reflection",ac:"B2.2 · B2.5",what:"Your blog or digital portfolio, kept all the way through. Each entry: what you did, why, what happened, and what's next. Never write what without why.",
+  make:["Regular dated devlog posts","Screenshots and clips","Honest reflection, including what didn't work"],book:"Chapter 11, Lessons for your itch.io game",tpl:[["O_Devlog_post.docx","Devlog post"]]},
+ {t:"Release on itch.io",ac:"B2.3 · B2.4 · B2.5",what:"Your store page is the game's advert: capsule art, screenshots, trailer, description, tags and price. Start it weeks before the deadline, not the night before. Look at how real store pages present games.",
+  make:["itch.io page","Trailer and screenshots","Store description and tags","Launch posts"],book:"Chapter 9, Getting onto Steam; Chapter 10, Marketing on social media; Chapter 11, Lessons for your itch.io game",
+  tpl:[["N_itch_io_release_checklist.docx","itch.io release checklist"]]},
+ {t:"Outcome presentation and final pitch",ac:"B2.5",what:"Present the finished game in relation to its audience and industry conventions: what you set out to do, what the research told you, what you made, how testing changed it, and what you'd do next.",
+  make:["Final presentation","Live demo or gameplay video","Evaluation"],book:"Gallery: the finished game",tpl:[["P_Evaluation.docx","Evaluation"]]},
+ {t:"Working safely",ac:"B2.4",what:"Professional practice includes looking after yourself and your work: screen breaks, posture, backups in more than one place, file naming, and permissions for anything that isn't yours.",
+  make:["Backup routine (where, how often)","Organised folders and file names","Permissions and credits recorded"],book:"Chapter 4, Planning, scope and the Gantt chart",tpl:[["G_Risk_log.docx","Risk log"]]}
+];
+$("stages").innerHTML=STAGES.map(function(s,i){
+  return '<div class="stage"><button class="stage-h" type="button" aria-expanded="false" data-i="'+i+'"><span class="ix">'+String(i+1).padStart(2,"0")+'</span><span><span class="tt">'+esc(s.t)+'</span><span class="ac2">'+esc(s.ac)+'</span></span><span class="cx">+</span></button>'+
+   '<div class="stage-b" id="sb'+i+'" hidden><p>'+esc(s.what)+'</p><h5>Evidence for your portfolio</h5><ul>'+s.make.map(function(m){return '<li>'+esc(m)+'</li>';}).join("")+'</ul>'+
+   '<h5>In the book</h5><p><a href="'+BOOK+'" target="_blank" rel="noopener">'+esc(s.book)+' ↗</a></p>'+
+   (s.tpl.length?'<h5>Templates (Word)</h5><ul>'+s.tpl.map(function(t){return '<li><a href="'+T+t[0]+'" download>'+esc(t[1])+'</a></li>';}).join("")+'</ul>':"")+'</div></div>';}).join("");
+$("stages").addEventListener("click",function(ev){var b=ev.target.closest(".stage-h");if(!b)return;
+  var p=$("sb"+b.dataset.i),open=!p.hidden;p.hidden=open;b.setAttribute("aria-expanded",String(!open));b.querySelector(".cx").textContent=open?"+":"—";Snd.fx("open");});
+
+/* ================= 07 CRITERIA ================= */
+var ACS=[
+ {n:"B2.1",name:"Informing ideas",off:"Inform ideas for a response to a creative industry brief. Use skills for informing ideas, interpreting the brief and developing ideas and outcomes as they progress.",
+  ev:["Play log and market data, with sources and dates","Initial intentions presentation, informed by research","Blog or portfolio showing research used again as the game develops"],
+  P:"You played and logged ten games and describe each one accurately. You found some market information, such as prices and review scores, and your idea is connected to the research in a general way.",
+  M:"You compare the games and the market data, pick out patterns (players love the movement in all three platformers but complain about the difficulty spikes), and use them to choose your audience, store and idea. Your sources are dated and referenced.",
+  D:"Your research is wide and critical, and it keeps going. You question your own assumptions (you planned a mobile game, but your research showed your audience plays on PC, so you changed), you return to research when problems come up in development, and you can point to decisions it changed, with evidence."},
+ {n:"B2.2",name:"Problem solving",off:"Apply problem solving practice to develop solutions in response to a creative industry brief. Ideas generation, experimentation, testing and reflection on the meaning, purpose and function of your work.",
+  ev:["Treatment or pitch, updated after feedback","Prototypes and what each one tested","Testing and feedback outcomes","Critical review and reflection"],
+  P:"You develop one idea into a game, test it at least once, and write about what happened.",
+  M:"You compare more than one idea before choosing, test prototypes on other people, and make clear changes because of the feedback, explaining why each change was the right one.",
+  D:"You experiment systematically: each prototype answers a specific question, problems are spotted early, options are compared and the result is checked. Your reflection is honest about what didn't work, including feedback you chose not to act on and why."},
+ {n:"B2.3",name:"Technical skill",off:"Apply technical practice in response to a creative industry brief. Exploit the potential of media, materials, techniques and processes, from investigating opportunities to the final outcome.",
+  ev:["Initial intentions presentation with early draft work and practical research into media","A series of prototypes","The finished game and its outcome presentation"],
+  P:"You produce a playable game that works, using appropriate tools and techniques.",
+  M:"Your game is competent and polished in places. You tried different techniques, compared them and chose the best (you tested three ways of doing enemy movement and kept the one that felt fairest), and your prototypes show the development.",
+  D:"You use the engine and tools confidently and efficiently, exploit what they can do for this particular game, and the finished game is polished throughout, technically ambitious but within a scope you could actually finish."},
+ {n:"B2.4",name:"Professional practice",off:"Demonstrate professional practice and behaviours in response to a creative industry brief. Technical practice, project management and working safely: best practice from industry, manageable parts, deadlines, a game design document and organised resources.",
+  ev:["Game design document, presented and kept up to date","Schedule, risk log and decision log","An organised portfolio, submitted on time","An outcome that shows understanding of professional practice"],
+  P:"You produce a GDD, keep your work organised, back it up, and meet the deadline.",
+  M:"Your GDD is a working document with a change history. You plan with milestones, keep a risk log, back up every day and record your assets and credits. You look at how industry does things and use it.",
+  D:"You manage the project like a real one: progress tracked against milestones, risks dealt with before they happen, features cut deliberately to protect the deadline, and a release prepared to the conventions of a real store."},
+ {n:"B2.5",name:"Communication",off:"Apply communication skills in response to a creative industry brief. Communicate the meaning, purpose and function of your work, including development, outcomes and presentation, to engage the audience.",
+  ev:["Initial intentions presentation","Treatment and pitch, and the GDD","Prototypes that communicate ideas","Reflection explaining your choices","Outcome presented in relation to audience and industry conventions","Final presentation pitch"],
+  P:"You explain your intentions and present your game. Your GDD and presentation tell someone what the game is.",
+  M:"Your pitch, GDD and presentation are clear and well organised for your audience, and you explain your choices. Your game communicates its goals to players without you standing behind them.",
+  D:"You communicate professionally and persuasively throughout. Every choice is justified against your audience and the research, the game teaches itself to a new player, and your store page and final presentation follow industry conventions."}
+];
+$("acs").innerHTML=ACS.map(function(a,i){
+  return '<div class="card ac"><span class="n">'+a.n+'</span><h4>'+a.name+'</h4><p class="official">'+esc(a.off)+'</p>'+
+   '<b style="font-family:var(--disp)">Evidence could include</b><ul>'+a.ev.map(function(e){return '<li>'+esc(e)+'</li>';}).join("")+'</ul>'+
+   '<div class="lvls" data-i="'+i+'">'+["P","M","D"].map(function(l){return '<button type="button" data-l="'+l+'" aria-pressed="'+(l==="P")+'">'+{P:"Pass",M:"Merit",D:"Distinction"}[l]+'</button>';}).join("")+'</div>'+
+   '<div class="lvltext" id="lt'+i+'">'+esc(a.P)+'</div></div>';}).join("");
+$("acs").addEventListener("click",function(ev){var b=ev.target.closest(".lvls button");if(!b)return;
+  var w=b.parentNode,i=+w.dataset.i;Array.prototype.forEach.call(w.querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",String(x===b));});
+  $("lt"+i).textContent=ACS[i][b.dataset.l];Snd.fx("pick");});
+
+/* ================= 08 EVIDENCE ================= */
+var EVKEY="b2-evidence-v1",EV=load(EVKEY,{});
+var EVL=[
+ ["Research",[["log","Play log: at least "+CONFIG.targetGames+" games across "+CONFIG.targetGenres+" genres","B2.1"],["data","Market data with sources and dates (store pages, reviews, sales estimates)","B2.1"],["gapws","Find your gap worksheet: patterns, audience, gap, scope check","B2.1 · B2.2"],["intent","Initial intentions presentation","B2.1 · B2.5"]]],
+ ["Planning",[["pitch","Treatment or one-page pitch, updated after feedback","B2.2 · B2.5"],["gdd1","Game design document v1","B2.4 · B2.5"],["mood","Mind map, moodboards and concept art","B2.1 · B2.3"],["sched","Schedule or Gantt chart with milestones","B2.4"],["risk","Risk log and decision log","B2.4"]]],
+ ["Development",[["proto","A series of prototypes, with what each one tested","B2.2 · B2.3"],["slice","Vertical slice","B2.3"],["devlog","Devlog or blog, kept all the way through","B2.2 · B2.5"],["test","Testing: test plan, playtest feedback and bug tracker","B2.2"],["changes","Evidence of changes made because of feedback","B2.2"],["gdd2","GDD kept up to date, with a change history","B2.4"],["assets","Asset and credits log; permissions for voices, photos or names","B2.4"],["backup","Backups and organised files","B2.4"]]],
+ ["Outcome",[["game","The finished, playable game","B2.3"],["itch","Released on itch.io with a proper store page","B2.3 · B2.4 · B2.5"],["final","Outcome presentation and final pitch","B2.5"],["eval","Critical review and evaluation","B2.2 · B2.5"],["portfolio","Organised portfolio submitted by "+CONFIG.deadline,"B2.4"],["decl","Signed declaration of authenticity","All"]]]
+];
+function renderEv(){var tot=0,done=0;
+  $("evlist").innerHTML=EVL.map(function(g){return '<div class="fset"><h4>'+g[0]+'</h4>'+g[1].map(function(it){tot++;if(EV[it[0]])done++;
+    return '<div class="ci"><input type="checkbox" id="ev_'+it[0]+'"'+(EV[it[0]]?" checked":"")+'><label for="ev_'+it[0]+'"><b>'+esc(it[1])+'</b><span>'+esc(it[2])+'</span></label></div>';}).join("")+'</div>';}).join("");
+  $("evn").textContent=done;$("evt").textContent=tot;$("evm").style.width=(tot?done/tot*100:0)+"%";}
+$("evlist").addEventListener("change",function(ev){var c=ev.target;if(!c.id||c.id.indexOf("ev_")!==0)return;
+  EV[c.id.slice(3)]=c.checked;save(EVKEY,EV);var was=$("evn").textContent;renderEv();if(c.checked)Snd.fx("pick");
+  if($("evn").textContent===$("evt").textContent&&was!==$("evt").textContent){toast("Every box ticked","Evidence");Snd.fx("done");}});
+
+/* ================= NAV ================= */
+var PAGES=["p1","p2","p3","p4","p5","p6","p7","p8","p9"],seen=load("b2-seen-v1",{});
+function show(id){PAGES.forEach(function(p){$(p).hidden=(p!==id);});
+  Array.prototype.forEach.call(document.querySelectorAll(".nav-btn[data-p]"),function(b){b.setAttribute("aria-current",String(b.dataset.p===id));});
+  var first=!seen[id];seen[id]=1;save("b2-seen-v1",seen);
+  var n=Object.keys(seen).filter(function(k){return PAGES.indexOf(k)>-1;}).length;
+  $("progtxt").textContent=n+"/"+PAGES.length;document.querySelector(".progress-bar i").style.width=(n/PAGES.length*100)+"%";
+  if(first&&n===PAGES.length){toast("Whole guide explored","Unlocked");Snd.fx("unlock");}
+  try{history.replaceState(null,"","#"+id);}catch(e){}
+  window.scrollTo(0,0);}
+Array.prototype.forEach.call(document.querySelectorAll(".nav-btn[data-p]"),function(b){b.addEventListener("click",function(){show(b.dataset.p);Snd.fx("move");});});
+function start(){$("title").hidden=true;$("title").style.display="none";$("shell").hidden=false;
+  var h=(location.hash||"").slice(1);show(PAGES.indexOf(h)>-1?h:"p1");}
+$("start").addEventListener("click",function(){Snd.fx("blip");start();});
+if(PAGES.indexOf((location.hash||"").slice(1))>-1)start();
+
+clearForm();renderLog();renderPatterns();fillGap();renderEv();renderGloss();
+</script>
+</body>
+</html>
