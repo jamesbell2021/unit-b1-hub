@@ -33,17 +33,17 @@ A single self-contained HTML page that ties your whole B1 toolkit together: why 
 
 Live at https://jamesbell2021.github.io/unit-b1-hub/b2/ and linked from the hub's title screen and as the first toolkit card. The guide for **B2 Creative Industry Response** ("Indie Game", issued 1 December 2026, deadline 18 May 2027, resubmission 31 May 2027). Nine sections:
 
-1. **The brief**: client, dates, what is handed in, course rules (itch.io release, no AI, referencing, on time), audience, inspiration.
-2. **The plan**: the indie pipeline as a timeline. Only the issue, deadline and resubmission dates are fixed; the months between are labelled as a suggested pace.
+1. **The brief**: client, dates, platform (Google Play or Steam), what is handed in (game, games design document, portfolio of evidence), rules (platform, no AI, referencing, every criterion needs a Pass, on time), audience, where to start looking, and the brief's next steps.
+2. **The plan**: the indie pipeline as a timeline. The brief fixes the issue date, weekly development log/testing/feedback, the deadline and resubmission; the months between are labelled as a suggested pace.
 3. **Play like a designer**: the market research method for the opening weeks (store page, first five minutes, core loop, reviews, steal/avoid), the "what without why" rule, and sources (Steam, SteamDB, itch.io, Google Play, the Forged in Formation store page, the book).
 4. **Play log**: one entry per game with live checks (vague-word detector, "says why", reviews read, dated source, ratings), stats against the target, a sortable comparison table, and export to Markdown, CSV and JSON backup/restore.
 5. **Find your gap**: pulls every steal/avoid/review note from the log, then patterns, audience, gap statement, pitch, pillars and a scope check; builds an initial intentions outline to copy or download.
-6. **Making it**: twelve stages from initial intentions to final pitch and working safely, each with portfolio evidence, criteria, the matching chapter of *Hold the Line: The Making of Forged in Formation* (gamesdevni.site/book/) and its Word templates (gamesdevni.site/book/templates/).
-7. **The criteria**: B2.1 to B2.5 as worded on the assessment record and brief, the brief's "evidence could include" lists, and illustrative Pass/Merit/Distinction examples (labelled as not Pearson's wording).
-8. **Evidence**: 23-item checklist mapped to the criteria.
+6. **Making it**: twelve stages from initial intentions to store page, final pitch and working safely, each with portfolio evidence, criteria, the matching chapter of *Hold the Line: The Making of Forged in Formation* (gamesdevni.site/book/) and its Word templates (gamesdevni.site/book/templates/).
+7. **The criteria**: B2.1 to B2.5 with each AC's guidance from the brief (what it means, how to show it, evidence could include) and a U/Pass/Merit/Distinction toggle showing the official Pearson grading criteria as printed in the brief, each followed by a plain-English example.
+8. **Evidence**: 24-item checklist mapped to the criteria.
 9. **Glossary**: 38 terms.
 
-The assignment brief itself is in the folder as `B2_Creative_Industry_Response_Brief_Games.pptx`, with download buttons on section 01 (The brief) and section 07 (The criteria). To update it, replace that file with the same name.
+The assignment brief itself is in the folder as `Unit_B2_Creative_Industry_Response_Assignment_Brief.pptx`, with download buttons on section 01 (The brief) and section 07 (The criteria). To update it, replace that file with the same name.
 
 Everything students enter is saved in their browser's localStorage only (`b2-playlog-v1`, `b2-gap-v1`, `b2-evidence-v1`).
 
