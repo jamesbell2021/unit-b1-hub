@@ -273,6 +273,9 @@ textarea.in{min-height:78px;resize:vertical;line-height:1.5}
     <div class="card tint-y"><h4>Right now</h4><p id="nowtext"></p></div>
   </div>
 
+  <h3>This week</h3>
+  <div id="weekbox"></div>
+
   <h3>How to run a session</h3>
   <ol class="steps orange">
     <li><b>Start: first five minutes</b>Be on time and logged in. Open your games design document and development log. Write today's target in the box below: one thing you will have finished by the end of the session.</li>
@@ -414,6 +417,41 @@ textarea.in{min-height:78px;resize:vertical;line-height:1.5}
   <p class="lede">One entry per game. It saves in this browser only, so <b>export it regularly</b> and put the export in your blog or portfolio as evidence. Nothing is uploaded anywhere.</p>
 
   <div class="stats" id="stats"></div>
+
+  <details class="fset" id="worked" open>
+    <summary style="font-family:var(--disp);font-weight:800;font-size:19px;cursor:pointer">Worked example: the same game, logged two ways</summary>
+    <p class="sub" style="margin-top:10px">Both entries are for <b>Vampire Survivors</b> (poncle, Steam, 2D roguelite, about 45 minutes played). The first would not get you past a Pass. The second is the standard to aim for. Check the store page yourself for today's price and review numbers.</p>
+    <div class="grid2">
+      <div class="card">
+        <h4 style="color:var(--pink)">✗ Weak entry</h4>
+        <p><b>Store page promises:</b> A fun game.</p>
+        <p><b>Hook:</b> It's really addictive.</p>
+        <p><b>Core loop:</b> Kill enemies.</p>
+        <p><b>First five minutes:</b> It was good, I got the hang of it.</p>
+        <p><b>What worked:</b> The gameplay is fun and the upgrades are cool.</p>
+        <p><b>What annoyed me:</b> It got a bit boring.</p>
+        <p><b>Art and sound:</b> Nice pixel art.</p>
+        <p><b>Reviews:</b> <i>(left blank)</i></p>
+        <p><b>Steal / avoid:</b> <i>(left blank)</i></p>
+        <div class="chips" style="margin-top:10px"><span class="chip bad">Vague: fun, addictive, good, cool, boring, nice (meaning what?)</span><span class="chip warn">Say why, not just what</span><span class="chip warn">Read the reviews</span><span class="chip warn">Add steal and avoid</span><span class="chip warn">Add date checked and link</span></div>
+        <p class="hint">Nobody could design anything from this, including you. It says you played it, and nothing else.</p>
+      </div>
+      <div class="card">
+        <h4 style="color:var(--teal)">✓ Strong entry</h4>
+        <p><b>Store page promises:</b> Mow down thousands of monsters and survive until dawn; the screenshots show a screen completely full of enemies. Low price, so it's selling itself as cheap, instant chaos.</p>
+        <p><b>Hook:</b> You only move. The character attacks automatically, so anyone can play within seconds, but within ten minutes the whole screen is exploding.</p>
+        <p><b>Core loop:</b> Move → collect gems → level up → choose one of three upgrades → survive a bigger wave → die or reach 30 minutes → spend gold on permanent upgrades → start again stronger.</p>
+        <p><b>First five minutes:</b> No tutorial at all. I understood it in under a minute because there is only one control. The first level-up choice came at about 30 seconds, which showed me the whole game straight away.</p>
+        <p><b>What worked:</b> Every level-up gives a choice of three, so each run feels like my own build, which made me want another go to try a different one. Runs end at 30 minutes at most, so "one more run" always feels affordable.</p>
+        <p><b>What annoyed me:</b> By minute 20 I couldn't see my character because of the effects, so deaths felt unfair, since I couldn't tell what hit me. The early minutes of each run are slow once you know the game.</p>
+        <p><b>Art and sound:</b> Simple pixel sprites with very few animation frames. That suits it because hundreds of enemies are on screen at once, and it's a style one person could make. The gem pickup sound rising in pitch makes collecting feel rewarding.</p>
+        <p><b>Reviews:</b> Rated Overwhelmingly Positive (checked 10/12/2026, store link saved). Praise repeats: huge value for the price, "just one more run". Complaints repeat: gets repetitive late on, screen too cluttered to read.</p>
+        <p><b>Steal:</b> One-input control with all the depth in the upgrade choices: cheap to build, easy to learn. <b>Avoid:</b> effects that hide the player; I'd keep the character readable at all times.</p>
+        <div class="chips" style="margin-top:10px"><span class="chip ok">Core loop</span><span class="chip ok">Says why</span><span class="chip ok">No vague words</span><span class="chip ok">Reviews read</span><span class="chip ok">Source dated</span><span class="chip ok">Steal and avoid</span></div>
+        <p class="hint">Every line says what, why, and what it means for a game you might make. A repeated complaint (clutter) is already a possible gap.</p>
+      </div>
+    </div>
+  </details>
 
   <form class="fset" id="logform" autocomplete="off">
     <h4 id="formtitle">Log a game</h4>
@@ -572,6 +610,20 @@ function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}ca
 var CONFIG={
  issued:"1 December 2026", deadline:"18 May 2027", resub:"31 May 2027",
  targetGames:10, targetGenres:3,
+ weeks:[
+  {from:"2026-12-07",to:"2026-12-13",title:"Market research, week 1",tasks:[
+    "Read the brief and this guide (sections 00 to 03)",
+    "Read the worked example in section 04 before you log anything",
+    "Play and log at least 5 games, from at least 2 genres",
+    "For each game: read the store page first, then the reviews (5 positive, 5 negative)",
+    "Set a target at the start of every session and write it up at the end"]},
+  {from:"2026-12-14",to:"2026-12-20",title:"Market research, week 2",tasks:[
+    "Reach at least 10 games across 3 genres, including one genre you would never normally pick",
+    "Add market data with dates and links: prices, review scores, tags",
+    "Fix every entry the play log flags (vague words, missing 'why', no reviews)",
+    "Start the find your gap worksheet (section 05)",
+    "Export your play log and session log and put them in your portfolio"]}
+ ],
  now:"Market research. Play games like a designer and log each one (sections 03 and 04). Aim for at least 10 games across 3 genres, then start the find your gap worksheet (section 05).",
  rules:[
   ["Platform: Google Play or Steam","Choose one and design for it from the start: controls, screen size, price, business model and store page all follow from that choice."],
@@ -716,6 +768,16 @@ var PP=[
 ];
 $("pptable").innerHTML='<thead><tr><th>Area</th><th>0</th><th>1</th><th>2</th></tr></thead><tbody>'+PP.map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>';}).join("")+'</tbody>';
 $("nowtext").textContent=CONFIG.now;
+var WKKEY="b2-week-v1",WK=load(WKKEY,{});
+function ukDate(d){var p=d.split("-");return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString("en-GB",{day:"numeric",month:"long"});}
+function renderWeek(){
+  var t=today(),cur=null,next=null;
+  CONFIG.weeks.forEach(function(w){if(t>=w.from&&t<=w.to)cur=w;else if(w.from>t&&(!next||w.from<next.from))next=w;});
+  function block(w,live){return '<div class="fset"><h4>'+esc(w.title)+'</h4><p class="sub">Week of '+ukDate(w.from)+' to '+ukDate(w.to)+(live?"":" (coming up)")+'</p>'+
+    w.tasks.map(function(task,i){var id="wk_"+w.from+"_"+i;return '<div class="ci"><input type="checkbox" id="'+id+'" data-wk="'+w.from+"_"+i+'"'+(WK[w.from+"_"+i]?" checked":"")+(live?"":" disabled")+'><label for="'+id+'"><b>'+esc(task)+'</b></label></div>';}).join("")+'</div>';}
+  $("weekbox").innerHTML=(cur?block(cur,true):'<div class="card"><p>No checklist has been set for this week yet. Carry on with "Right now" above, and ask your tutor what this week\'s checkpoint is.</p></div>')+(next?block(next,false):"");}
+$("weekbox").addEventListener("change",function(ev){var c=ev.target;if(!c.dataset||!c.dataset.wk)return;WK[c.dataset.wk]=c.checked;save(WKKEY,WK);if(c.checked)Snd.fx("pick");});
+renderWeek();
 var SESSKEY="b2-sessions-v1",SESS=load(SESSKEY,[]);
 function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function fillSess(d){var e=SESS.find(function(x){return x.date===d;})||{};
