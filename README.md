@@ -45,6 +45,14 @@ Live at https://jamesbell2021.github.io/unit-b1-hub/b2/ and linked from the hub'
 
 The assignment brief itself is in the folder as `Unit_B2_Creative_Industry_Response_Assignment_Brief.pptx`, with download buttons on section 01 (The brief) and section 07 (The criteria). To update it, replace that file with the same name.
 
+### Every session page and the tutor area
+
+- **00 Every session** (first page of the B2 guide): the college-only rule, what to work on now (`CONFIG.now` in the script; change it as the unit moves on), how to run a session, a "Today's target" session log students export for their development log, and the daily professional practice score table (five areas, 0 to 2 each).
+- **Tutor area** (`b2/tutor/`, linked from the guide's footer): password-protected page for scoring each student's professional practice out of 10 per session (time keeping, working independently, working sensibly, meeting own deadlines, professionalism), with running averages, per-student history, CSV exports and JSON backup/restore.
+  - The class list and all scores are stored **only in the tutor's browser** (`localStorage` key `b2-pp-gradebook-v1`). Nothing about students is in this repository or sent anywhere. Use the same computer and browser, and back up weekly from "Backup and export".
+  - The password is checked against a salted SHA-256 hash, so it is not written in the page, but a short numeric password on a public static page is a deterrent, not real security. The protection that matters is that the data never leaves the tutor's browser.
+  - To change the password: compute `sha256("b2pp-belfastmet:" + newPassword)` and replace `PASS_HASH` in `b2/tutor/index.html`.
+
 Everything students enter is saved in their browser's localStorage only (`b2-playlog-v1`, `b2-gap-v1`, `b2-evidence-v1`).
 
 **To change:** the `CONFIG` object at the top of the script holds the dates, the targets (10 games, 3 genres) and the course rules. `PHASES` is the timeline, `STAGES` the making-it stages and book links, `ACS` the criteria, `EVL` the checklist.

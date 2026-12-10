@@ -249,6 +249,7 @@ textarea.in{min-height:78px;resize:vertical;line-height:1.5}
 <div id="shell" hidden>
 <nav class="nav"><div class="nav-in">
   <a class="nav-btn" href="../" style="text-decoration:none">← Hub</a>
+  <button class="nav-btn" data-p="p0"><span class="n">00</span> Every session</button>
   <button class="nav-btn" data-p="p1"><span class="n">01</span> The brief</button>
   <button class="nav-btn" data-p="p2"><span class="n">02</span> The plan</button>
   <button class="nav-btn" data-p="p3"><span class="n">03</span> Play like a designer</button>
@@ -258,8 +259,49 @@ textarea.in{min-height:78px;resize:vertical;line-height:1.5}
   <button class="nav-btn" data-p="p7"><span class="n">07</span> The criteria</button>
   <button class="nav-btn" data-p="p8"><span class="n">08</span> Evidence</button>
   <button class="nav-btn" data-p="p9"><span class="n">09</span> Glossary</button>
-  <div class="progress"><span id="progtxt">0/9</span><div class="progress-bar"><i></i></div></div>
+  <div class="progress"><span id="progtxt">0/10</span><div class="progress-bar"><i></i></div></div>
 </div></nav>
+
+<!-- ============ 00 EVERY SESSION ============ -->
+<section class="page" id="p0" hidden><div class="wrap">
+  <span class="tag">00 — Every session</span>
+  <h2>What to do <em>today</em></h2>
+  <p class="lede">If you only read one page, read this one. It tells you what to work on now, how to run each session, and how your professional practice is scored every day.</p>
+
+  <div class="grid2">
+    <div class="card tint-p"><h4>B2 work happens in college only</h4><p>You are only permitted to work on this assignment <b>when you are in college</b>. Your tutor sees the work being made, session by session. That makes every session count: time you waste in class can't be made up at home.</p></div>
+    <div class="card tint-y"><h4>Right now</h4><p id="nowtext"></p></div>
+  </div>
+
+  <h3>How to run a session</h3>
+  <ol class="steps orange">
+    <li><b>Start: first five minutes</b>Be on time and logged in. Open your games design document and development log. Write today's target in the box below: one thing you will have finished by the end of the session.</li>
+    <li><b>Middle: get on with it</b>Work on B2 and nothing else. When you're stuck, try to solve it yourself first (search, tutorial, the guide, the book), then ask. Don't distract other people.</li>
+    <li><b>End: last ten minutes</b>Write your development log entry: what you did, why, what went wrong, what's next. Save your work and back it up in a second place. Tick off your target, or say why you missed it and what the new plan is.</li>
+  </ol>
+
+  <h3>Today's target</h3>
+  <p>Saved in this browser. Export it and paste it into your development log: it is evidence for B2.4 Professional practice.</p>
+  <form class="fset" id="sessform" autocomplete="off">
+    <div class="form2">
+      <div class="field"><label class="lb" for="s_date">Date</label><input class="in" id="s_date" type="date"></div>
+      <div class="field"><label class="lb" for="s_target">Today's target (one finished thing)</label><input class="in" id="s_target" placeholder="e.g. Log two platformers and read their reviews"></div>
+    </div>
+    <div class="form2">
+      <div class="field"><label class="lb" for="s_did">End of session: what I did, and why</label><textarea class="in" id="s_did"></textarea></div>
+      <div class="field"><label class="lb" for="s_prob">Problems, and what's next</label><textarea class="in" id="s_prob"></textarea></div>
+    </div>
+    <div class="ci"><input type="checkbox" id="s_met"><label for="s_met"><b>I met today's target</b><span>If not, say why above and what the new plan is. That still counts as professional.</span></label></div>
+    <div class="ci"><input type="checkbox" id="s_backup"><label for="s_backup"><b>Work saved and backed up in a second place</b></label></div>
+    <div class="row"><button class="btn btn-sm btn-o" type="submit">Save session</button><button class="btn btn-sm btn-g" type="button" id="s_exp">Export my session log (.md)</button></div>
+  </form>
+  <div id="sesslist"></div>
+
+  <h3>Your daily professional practice score</h3>
+  <p class="lede">Every session your tutor gives you a score out of 10 for professional practice: five areas, two points each. At the end of the unit you get your <b>average</b> across the sessions you attended. It feeds into B2.4 Professional practice.</p>
+  <div class="tablewrap"><table id="pptable"></table></div>
+  <div class="note">You don't lose marks for getting stuck or for missing a target with a good reason and a new plan. You lose them for being late, drifting off task, needing to be told what to do next, and leaving without logging and backing up your work.</div>
+</div></section>
 
 <!-- ============ 01 BRIEF ============ -->
 <section class="page" id="p1" hidden><div class="wrap">
@@ -516,7 +558,8 @@ textarea.in{min-height:78px;resize:vertical;line-height:1.5}
 
 <footer class="site-footer"><div class="wrap">
   <p>Unit B2 Creative Industry Response · BTEC Level 3 National Extended Diploma in Creative Media Practice · Belfast Met, Castlereagh · Assessor: James Bell.</p>
-  <p>Your play log, worksheet and checklist are stored only in this browser. Export them regularly. Clearing your browser data deletes them.</p>
+  <p>Your play log, session log, worksheet and checklist are stored only in this browser. Export them regularly. Clearing your browser data deletes them.</p>
+  <p><a href="tutor/" style="color:inherit">Tutor area</a></p>
 </div></footer>
 </div>
 <script>
@@ -529,6 +572,7 @@ function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}ca
 var CONFIG={
  issued:"1 December 2026", deadline:"18 May 2027", resub:"31 May 2027",
  targetGames:10, targetGenres:3,
+ now:"Market research. Play games like a designer and log each one (sections 03 and 04). Aim for at least 10 games across 3 genres, then start the find your gap worksheet (section 05).",
  rules:[
   ["Platform: Google Play or Steam","Choose one and design for it from the start: controls, screen size, price, business model and store page all follow from that choice."],
   ["No AI","You are not allowed to use AI to make this game: no AI code, art, music, voices or writing. Every asset is made by you, or is properly licensed and credited."],
@@ -660,6 +704,39 @@ function renderGloss(){
 /* glossary links written into the static pages */
 Array.prototype.forEach.call(document.querySelectorAll(".page"),function(s){s.innerHTML=gloss(s.innerHTML);});
 $("search").addEventListener("input",renderGloss);
+
+
+/* ================= 00 EVERY SESSION ================= */
+var PP=[
+ ["Time keeping","Late, long breaks, or packed up early","On time, but slow to start or stopped early","On time, started straight away, worked to the end"],
+ ["Working independently","Had to be told what to do next","Needed some prompting","Got on with it; tried to solve problems before asking"],
+ ["Working sensibly","Off task, on other work, or distracting others","Mostly on task","Focused on B2, safe, and respectful of people and equipment"],
+ ["Meeting your own deadlines","No target set, or missed with no reason","Target set and partly met","Target met, or missed with a clear reason and a new plan"],
+ ["Professionalism","No development log entry; work not saved or backed up","Log or backup done, not both","Log written, work backed up, professional conduct throughout"]
+];
+$("pptable").innerHTML='<thead><tr><th>Area</th><th>0</th><th>1</th><th>2</th></tr></thead><tbody>'+PP.map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>';}).join("")+'</tbody>';
+$("nowtext").textContent=CONFIG.now;
+var SESSKEY="b2-sessions-v1",SESS=load(SESSKEY,[]);
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function fillSess(d){var e=SESS.find(function(x){return x.date===d;})||{};
+  $("s_date").value=d;$("s_target").value=e.target||"";$("s_did").value=e.did||"";$("s_prob").value=e.prob||"";$("s_met").checked=!!e.met;$("s_backup").checked=!!e.backup;}
+function renderSess(){
+  $("sesslist").innerHTML=SESS.length?SESS.slice().sort(function(a,b){return b.date.localeCompare(a.date);}).map(function(e){
+    return '<div class="log"><div class="log-h"><div><b>'+esc(e.date.split("-").reverse().join("/"))+'</b><span class="meta">'+(e.met?"Target met":"Target not met yet")+" · "+(e.backup?"Backed up":"Not backed up")+'</span></div><div class="log-acts"><button class="mini" type="button" data-sd="'+e.date+'">Edit</button></div></div>'+
+      (e.target?'<p><b>Target:</b> '+esc(e.target)+'</p>':"")+(e.did?'<p><b>Did:</b> '+esc(e.did)+'</p>':"")+(e.prob?'<p><b>Problems and next:</b> '+esc(e.prob)+'</p>':"")+'</div>';}).join(""):'<div class="empty">No sessions saved yet. Write today\'s target at the start of the session.</div>';}
+$("s_date").addEventListener("change",function(){fillSess(this.value||today());});
+$("sessform").addEventListener("submit",function(ev){ev.preventDefault();
+  var d=$("s_date").value||today(),e={date:d,target:$("s_target").value.trim(),did:$("s_did").value.trim(),prob:$("s_prob").value.trim(),met:$("s_met").checked,backup:$("s_backup").checked};
+  if(!e.target){$("s_target").focus();return;}
+  SESS=SESS.filter(function(x){return x.date!==d;});SESS.push(e);
+  if(!save(SESSKEY,SESS))toast("This browser won't save. Export now!","Warning");else toast("Session saved","Session log");
+  Snd.fx("save");renderSess();});
+$("sesslist").addEventListener("click",function(ev){var b=ev.target.closest("[data-sd]");if(!b)return;fillSess(b.dataset.sd);$("sessform").scrollIntoView({behavior:"smooth",block:"start"});});
+$("s_exp").addEventListener("click",function(){if(!SESS.length){toast("Nothing to export yet","Session log");return;}
+  var s="# Unit B2 session log\n\n";SESS.slice().sort(function(a,b){return a.date.localeCompare(b.date);}).forEach(function(e){
+    s+="## "+e.date.split("-").reverse().join("/")+"\n\n- Target: "+e.target+"\n- Target met: "+(e.met?"yes":"no")+"\n- Backed up: "+(e.backup?"yes":"no")+"\n\n"+(e.did?"**What I did and why:** "+e.did+"\n\n":"")+(e.prob?"**Problems and next steps:** "+e.prob+"\n\n":"");});
+  download("B2_session_log.md",s,"text/markdown");Snd.fx("pick");});
+fillSess(today());renderSess();
 
 /* ================= 01 BRIEF ================= */
 function shortDate(s){var p=s.split(" ");return p[0]+" "+p[1].slice(0,3);}
@@ -822,13 +899,13 @@ $("expcsv").addEventListener("click",function(){if(!LOG.length){toast("Nothing t
   var head=FIELDS.concat(RATES.map(function(r){return "rate_"+r[0];}));
   var rows=[head.join(",")].concat(LOG.map(function(e){return FIELDS.map(function(f){return csvCell(e[f]);}).concat(RATES.map(function(r){return e.r&&e.r[r[0]]||"";})).join(",");}));
   download("B2_play_log.csv","﻿"+rows.join("\n"),"text/csv");Snd.fx("pick");});
-$("expjson").addEventListener("click",function(){download("B2_backup.json",JSON.stringify({log:LOG,gap:GAP,ev:EV},null,1),"application/json");Snd.fx("pick");});
+$("expjson").addEventListener("click",function(){download("B2_backup.json",JSON.stringify({log:LOG,gap:GAP,ev:EV,sess:SESS},null,1),"application/json");Snd.fx("pick");});
 $("impjson").addEventListener("click",function(){$("impfile").click();});
 $("impfile").addEventListener("change",function(){var f=this.files[0];if(!f)return;var r=new FileReader();
   r.onload=function(){try{var d=JSON.parse(r.result);
     if(!d||!Array.isArray(d.log))throw new Error("not a backup");
     if(LOG.length&&!window.confirm("Replace your current play log ("+LOG.length+" games) with the backup ("+d.log.length+" games)?"))return;
-    LOG=d.log;save(LOGKEY,LOG);if(d.gap){GAP=d.gap;save(GAPKEY,GAP);fillGap();}if(d.ev){EV=d.ev;save(EVKEY,EV);renderEv();}
+    LOG=d.log;save(LOGKEY,LOG);if(d.gap){GAP=d.gap;save(GAPKEY,GAP);fillGap();}if(d.ev){EV=d.ev;save(EVKEY,EV);renderEv();}if(Array.isArray(d.sess)){SESS=d.sess;save(SESSKEY,SESS);renderSess();}
     renderLog();renderPatterns();toast("Backup restored","Play log");Snd.fx("done");
   }catch(e){toast("That file isn't a B2 backup","Restore");}};r.readAsText(f);this.value="";});
 
@@ -981,7 +1058,7 @@ $("evlist").addEventListener("change",function(ev){var c=ev.target;if(!c.id||c.i
   if($("evn").textContent===$("evt").textContent&&was!==$("evt").textContent){toast("Every box ticked","Evidence");Snd.fx("done");}});
 
 /* ================= NAV ================= */
-var PAGES=["p1","p2","p3","p4","p5","p6","p7","p8","p9"],seen=load("b2-seen-v1",{});
+var PAGES=["p0","p1","p2","p3","p4","p5","p6","p7","p8","p9"],seen=load("b2-seen-v1",{});
 function show(id){PAGES.forEach(function(p){$(p).hidden=(p!==id);});
   Array.prototype.forEach.call(document.querySelectorAll(".nav-btn[data-p]"),function(b){b.setAttribute("aria-current",String(b.dataset.p===id));});
   var first=!seen[id];seen[id]=1;save("b2-seen-v1",seen);
@@ -992,7 +1069,7 @@ function show(id){PAGES.forEach(function(p){$(p).hidden=(p!==id);});
   window.scrollTo(0,0);}
 Array.prototype.forEach.call(document.querySelectorAll(".nav-btn[data-p]"),function(b){b.addEventListener("click",function(){show(b.dataset.p);Snd.fx("move");});});
 function start(){$("title").hidden=true;$("title").style.display="none";$("shell").hidden=false;
-  var h=(location.hash||"").slice(1);show(PAGES.indexOf(h)>-1?h:"p1");}
+  var h=(location.hash||"").slice(1);show(PAGES.indexOf(h)>-1?h:"p0");}
 $("start").addEventListener("click",function(){Snd.fx("blip");start();});
 if(PAGES.indexOf((location.hash||"").slice(1))>-1)start();
 
